@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DUO POP! — by BROT2YOU</title>
+<meta name="claude:search" content="Jeu de cartes rondes à symbole commun pour la classe de langues, dans l'esprit des jeux d'observation rapides. On repère l'unique symbole partagé par deux cartes et on le dit en anglais, espagnol, allemand ou italien, en solo, en duel ou par équipes au TBI. Packs de vocabulaire de la 6e à la 3e, atelier pour créer ses propres cartes et impression A4. Style pop coloré, cartes pastel à gros contours.">
+
+<meta name="description" content="DUO POP! — jeu de cartes à symbole commun pour la classe de langues (anglais, espagnol, allemand, italien). Packs 6e à 3e, cartes personnalisables, impression.">
+<link rel="icon" type="image/png" href="img/icon-app.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@400;600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{--ink:#1d1d35;--y:#FFD23F;--p:#FF5C8A;--t:#2EC4B6;--b:#3A86FF;--o:#FF8C42;--v:#8E6CFF;--g:#3DBE7A;--cream:#FFF8EC}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--cream);background-image:radial-gradient(rgba(29,29,53,.08) 1.4px,transparent 1.6px);background-size:22px 22px;min-height:100vh;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;position:sticky;top:0;z-index:20;background:rgba(255,248,236,.94);border-bottom:3px solid var(--ink)}
+body.ingame .top{display:none}
+.logo{display:flex;align-items:center;background:none;border:0;cursor:pointer;padding:4px;color:var(--ink)}
+.lg-c{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);display:inline-block}
+.lg-c.c1{background:var(--y)}
+.lg-c.c2{background:var(--p);margin-left:-11px;margin-right:10px}
+  .lg-t{white-space:nowrap;font:700 26px/1 'Fredoka',sans-serif;letter-spacing:.5px}
+.lg-t span{color:var(--p)}
+@media(max-width:560px){.lg-by{display:none}.lg-t{font-size:22px}}
+.lg-img{height:46px;width:auto;display:block}
+@media(max-width:560px){.lg-img{height:36px}}
+.lg-by{font:600 12px 'Fredoka',system-ui,sans-serif;margin-left:8px;color:#777;align-self:flex-end}
+.top-r{display:flex;gap:8px}
+.tb{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:19px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);padding:0}
+.tb.off{background:#e9e6df;opacity:.6}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 40px}
+body.ingame main{max-width:none;padding:0}
+/* ---------- generic ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 16px/1.1 'Fredoka',sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;transition:transform .08s;position:relative}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sm{font-size:14px;padding:7px 12px;border-radius:12px}
+.btn.primary{background:var(--y)}
+.btn.pink{background:var(--p);color:#fff}
+.btn.teal{background:var(--t)}
+.btn.danger{background:#FFE1E1}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:18px;margin-bottom:18px}
+.panel h3{font:700 20px 'Fredoka',system-ui,sans-serif;margin:0 0 12px}
+h2.sec{font:700 26px 'Fredoka',system-ui,sans-serif;margin:30px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2.sec small{font:600 15px 'Nunito',system-ui,sans-serif;color:#666}
+.vh-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;left:0;top:0}
+kbd{font:600 11px monospace;border:1.5px solid #888;border-radius:4px;padding:0 4px;background:#f4f4f4;color:#333}
+/* ---------- home ---------- */
+.hero{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:6px 0}
+.hero-txt{flex:1 1 380px}
+.hero h1{font:700 clamp(30px,4.6vw,54px)/1.06 'Fredoka',system-ui,sans-serif;margin:6px 0 12px}
+.hl{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 4px}
+.hero p{font-size:18px;line-height:1.5;max-width:580px;margin:0}
+.hero-cards{flex:0 1 auto;display:flex;align-items:center;justify-content:center;padding:10px 24px 30px}
+.hero-cards .dcard{--cs:clamp(140px,19vw,215px)}
+.hero-cards .dcard:first-child{transform:rotate(-8deg)}
+.hero-cards .dcard:last-child{transform:rotate(7deg);margin-left:-16px;margin-top:46px}
+.langpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font:600 18px 'Fredoka',system-ui,sans-serif}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 15px 'Fredoka',system-ui,sans-serif;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--c,var(--y));box-shadow:2px 2px 0 var(--ink)}
+.seg button[disabled]{opacity:.3;cursor:not-allowed}
+.langpick .seg button{padding:8px 16px;font-size:17px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.lvl{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.lvl-h{background:var(--c);padding:10px 16px;border-bottom:3px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+.lvl-h b{font:700 34px 'Fredoka',system-ui,sans-serif}
+.lvl-h span{font:600 15px 'Fredoka',system-ui,sans-serif}
+.lvl-b{padding:12px;display:flex;flex-direction:column;gap:10px}
+.ptile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;box-shadow:2px 2px 0 var(--ink);transition:transform .12s;position:relative}
+.ptile:hover{transform:translateY(-2px) rotate(-.6deg)}
+.ptile .pi{width:50px;height:50px;border-radius:50%;background:var(--c,#FFF1B8);border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none;overflow:hidden}
+.ptile .pi img{width:100%;height:100%;object-fit:contain;padding:3px}
+.ptile b{display:block;font:600 17px/1.15 'Fredoka',system-ui,sans-serif}
+.ptile small{display:block;font-size:13px;color:#555;margin-top:3px;font-weight:700}
+.ptile.mega{background:repeating-linear-gradient(-45deg,#fff,#fff 10px,#FFFBEA 10px,#FFFBEA 20px)}
+.ptile.ghost{border-style:dashed;background:rgba(255,255,255,.6);box-shadow:none}
+.mydecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+footer{text-align:center;padding:34px 10px 12px;font:600 14px 'Fredoka',system-ui,sans-serif;color:#666;line-height:1.6}
+/* ---------- pack ---------- */
+.packbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ph{display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+.pico{width:66px;height:66px;border-radius:50%;background:var(--c);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:35px;box-shadow:3px 3px 0 var(--ink);overflow:hidden;flex:none}
+.pico img{width:100%;height:100%;object-fit:contain;padding:4px}
+.ph h2{font:700 30px/1.05 'Fredoka',system-ui,sans-serif;margin:0}
+.ph p{margin:4px 0 0;font-weight:700;color:#555}
+.pgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.pgrid2{grid-template-columns:1fr}}
+.modes{display:grid;gap:12px;margin-bottom:20px}
+.mode{display:block;text-align:left;width:100%;border:3px solid var(--ink);border-radius:18px;padding:14px 16px;background:var(--mc);box-shadow:3px 3px 0 var(--ink);font:inherit;color:inherit;cursor:pointer}
+button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mode .mt{font:700 21px 'Fredoka',system-ui,sans-serif}
+.mode p{margin:4px 0 8px;font-weight:700;font-size:15px}
+.mode .row .btn{background:#fff}
+.m-solo{--mc:#FFF1B8}.m-duel{--mc:#FFD6E2}.m-class{--mc:#CDF3EE}
+.best{font:600 13px 'Fredoka',system-ui,sans-serif;color:#555;margin-top:8px}
+.og{margin-bottom:14px}
+.ol{font:600 14px 'Fredoka',system-ui,sans-serif;margin-bottom:6px;color:#444}
+.prev{display:flex;justify-content:center;align-items:center;gap:5%;padding:8px 0 22px}
+.prev .dcard{--cs:min(40vw,270px)}
+@media(max-width:880px){.prev .dcard{--cs:min(41vw,260px)}}
+.previnfo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 15px 'Fredoka',system-ui,sans-serif}
+.tip{font-size:14px;color:#666;margin:10px 0 0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;padding:4px 11px 4px 6px;background:#fff;font:600 15px 'Fredoka',system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.chip .ce{font-size:20px;line-height:1}
+.chip img{width:24px;height:24px;object-fit:cover;border-radius:50%}
+.chip small{color:#888;font:500 13px 'Nunito',system-ui,sans-serif;font-style:italic}
+.warnbox{background:#FFF1B8;border:2.5px dashed var(--ink);border-radius:14px;padding:14px;font-weight:700;line-height:1.5}
+/* ---------- cards ---------- */
+.dcard{--cs:300px;--bg:#fff;--rim:#1d1d35;position:relative;width:var(--cs);height:var(--cs);font-size:calc(var(--cs) / 100);border-radius:50%;background:var(--bg);flex:none;box-shadow:1em 1.2em 0 rgba(29,29,53,.85);font-family:'Fredoka',sans-serif;-webkit-user-select:none;user-select:none}
+.dcard::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;border:1.5em solid var(--rim);pointer-events:none}
+.dcard.st-pop::before{content:'';position:absolute;left:4em;top:4em;right:4em;bottom:4em;border-radius:50%;border:.5em dashed rgba(29,29,53,.17);pointer-events:none}
+.dcard.st-pastel::after{border-width:2em}
+.dcard.st-rainbow::after{border-width:2.4em}
+.dcard.st-rainbow::before{content:'';position:absolute;left:2.4em;top:2.4em;right:2.4em;bottom:2.4em;border-radius:50%;border:.5em solid var(--ink);pointer-events:none}
+.dcard.sq,.dcard.sq::after,.dcard.sq::before,.dcard.sq .bk{border-radius:11%}
+.dcard.sq.st-pop::before{border-radius:9%}
+.dcard.sq .sym{border-radius:18%}
+.dcard.f-dys{font-family:'Lexend',sans-serif}
+.sym{position:absolute;padding:0;margin:0;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:none;transition:background .15s}
+.sym .in{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;pointer-events:none}
+.sym .emo{line-height:1.08;display:block;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.sym img{display:block;object-fit:contain;border-radius:10%}
+.sym .wd{display:block;text-align:center;line-height:1.02;font-weight:600;max-width:100%}
+.sym .wd.tr{font-style:italic;font-weight:500}
+.sym.hit{background:rgba(61,190,122,.32);box-shadow:0 0 0 .9em var(--g);animation:hit .45s ease forwards;z-index:2}
+.sym.miss{animation:shake .38s}
+@media (hover:hover){.game .sym:hover,.prev .sym:hover{background:rgba(255,210,63,.3)}}
+@keyframes hit{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1.14)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-1.6em)}40%{transform:translateX(1.6em)}60%{transform:translateX(-1em)}80%{transform:translateX(1em)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes pulse{to{transform:scale(1.08)}}
+@keyframes bump{50%{transform:scale(1.15)}}
+.bump{animation:bump .3s}
+.dcard.dback-img{box-shadow:none}.dcard.dback-img::after,.dcard.dback-img::before{display:none}.dcard.dback-img img{width:100%;height:100%;display:block}
+.dback .bk{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background-image:radial-gradient(rgba(29,29,53,.14) 18%,transparent 20%);background-size:9em 9em;border-radius:50%}
+.bklogo{font:700 16em/.92 'Fredoka',system-ui,sans-serif;text-align:center;color:#fff;text-shadow:.05em .05em 0 #1d1d35;-webkit-text-stroke:.012em #1d1d35}
+.bksub{font:600 4.6em/1.1 'Fredoka',system-ui,sans-serif;margin-top:.9em;background:#fff;border:.13em solid #1d1d35;border-radius:99em;padding:.25em .9em;max-width:72%;text-align:center}
+/* ---------- game ---------- */
+.game{height:100vh;display:flex;flex-direction:column;padding:10px 14px;position:relative;overflow:hidden}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
+.hud .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 14px;font:700 20px 'Fredoka',system-ui,sans-serif;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+.pill.warn{background:var(--p);color:#fff;animation:pulse .45s infinite alternate}
+.pill.combo{background:var(--y)}
+.pill.flash{background:#D7263D;color:#fff}
+.arena{flex:1;display:flex;align-items:center;justify-content:center;gap:5vw;min-height:0}
+.zone{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.zone>.zl{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:4;box-shadow:2px 2px 0 var(--ink)}
+.zl{font:700 17px 'Fredoka',system-ui,sans-serif;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.g-solo .gtip,.g-duel .gtip{display:none}
+.gtip{text-align:center;font:600 16px 'Fredoka',system-ui,sans-serif;color:#555;flex:none;padding:4px}
+.g-solo .dcard{--cs:min(46vw, calc(100vh - 120px), 720px)}
+.g-solo .arena{gap:3vw}.g-duel .arena{gap:1.5vw}.g-class .arena{gap:2.5vw}
+.g-class .dcard{--cs:min(47vw, calc(100vh - 225px), 760px)}
+.g-duel .dcard{--cs:min(31vw, calc(100vh - 110px))}
+.g-duel .zc .dcard{--cs:min(32vw, calc(100vh - 110px))}
+.g-duel.facing .arena{flex-direction:column;gap:1.2vh}
+
+.g-duel.facing .dcard,.g-duel.facing .zc .dcard{--cs:min(92vw, calc((100vh - 100px) / 3))}
+.g-duel.facing .pz0{transform:rotate(180deg)}
+@media (orientation:portrait){
+ .g-solo .arena,.g-class .arena{flex-direction:column;gap:2.5vh}
+ .g-solo .dcard{--cs:min(94vw, calc((100vh - 130px) / 2))}
+ .g-class .dcard{--cs:min(94vw, calc((100vh - 290px) / 2))}
+ .g-duel:not(.facing) .arena{flex-direction:column;gap:1.2vh}
+ .g-duel:not(.facing) .dcard,.g-duel:not(.facing) .zc .dcard{--cs:min(92vw, calc((100vh - 100px) / 3))}
+}
+@media(max-width:560px){.hud{gap:6px}.pill{font-size:16px;padding:3px 10px}.pill.combo{display:none}.zl{font-size:14px;padding:2px 10px}.gtip{font-size:13px}.team{font-size:15px;padding:6px 10px}.team .ts{font-size:20px}.rv .rw{font-size:26px}}
+.frz{display:none;position:absolute;left:-12px;right:-12px;top:-12px;bottom:-12px;align-items:center;justify-content:center;font:700 30px 'Fredoka',system-ui,sans-serif;background:rgba(255,92,138,.4);border-radius:40px;z-index:5;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.zone.frozen .frz{display:flex}
+.zone.win .zl{background:var(--g);color:#fff}
+.revealbar{flex:none;min-height:78px;display:flex;align-items:center;justify-content:center;padding:4px}
+.rv{display:none;align-items:center;gap:14px;background:var(--y);border:3px solid var(--ink);border-radius:20px;padding:6px 18px;box-shadow:4px 4px 0 var(--ink);animation:pop .35s}
+.rv.on{display:inline-flex}
+.rv .re{font-size:44px;line-height:1}
+.rv .re img{width:52px;height:52px;object-fit:cover;border-radius:12px;display:block}
+.rv .rw{font:700 38px/1.05 'Fredoka',system-ui,sans-serif}
+.rv .rt{font:500 20px 'Fredoka',system-ui,sans-serif;opacity:.75;font-style:italic}
+.rv-wait{font:600 17px 'Fredoka',system-ui,sans-serif;color:#666}
+.teams{flex:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding-bottom:6px}
+.team{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;background:#fff;box-shadow:3px 3px 0 var(--ink);font:600 18px 'Fredoka',system-ui,sans-serif;cursor:pointer;color:var(--ink);border-left:14px solid var(--tc)}
+.team:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.team .ts{font-size:26px;min-width:40px;text-align:center;background:var(--tc);border:2px solid var(--ink);border-radius:10px;padding:0 6px}
+.team .tp{font-size:13px;color:#777}
+.cd{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;z-index:60;background:rgba(255,248,236,.6)}
+.cd span{font:700 28vmin/1 'Fredoka',system-ui,sans-serif;color:var(--p);text-shadow:.04em .04em 0 var(--ink);animation:pop .5s}
+/* ---------- modal / toast ---------- */
+.mo{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(29,29,53,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.mbox{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:24px;max-width:620px;width:100%;max-height:92vh;overflow:auto;animation:pop .25s;-webkit-overflow-scrolling:touch}
+.mbox.wide{max-width:840px}
+.mx{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;cursor:pointer;font-size:16px;color:var(--ink)}
+.mbox h3{font:700 25px 'Fredoka',system-ui,sans-serif;margin:0 0 12px;padding-right:44px}
+.mbox h4{font:700 18px 'Fredoka',system-ui,sans-serif;margin:18px 0 8px}
+.mbox p,.mbox li{line-height:1.5}
+.res{text-align:center}
+.res .big{font:700 70px/1.1 'Fredoka',system-ui,sans-serif}
+.res .lbl{font:600 18px 'Fredoka',system-ui,sans-serif;color:#555}
+.res .chips{justify-content:center}
+.res .row{justify-content:center;margin-top:20px}
+.badge{display:inline-block;background:var(--p);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;font:700 16px 'Fredoka',system-ui,sans-serif;transform:rotate(-3deg);margin:6px 0}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.stats div{background:#FFF8EC;border:2px solid var(--ink);border-radius:12px;padding:6px 12px;font:600 15px 'Fredoka',system-ui,sans-serif}
+.podium{list-style:none;padding:0;margin:12px 0;text-align:left}
+.podium li{display:flex;align-items:center;gap:12px;border:2.5px solid var(--ink);border-radius:14px;padding:8px 14px;margin-bottom:8px;font:600 20px 'Fredoka',system-ui,sans-serif;border-left:14px solid var(--tc)}
+.podium li b{margin-left:auto;font-size:26px}
+.tnames{display:grid;gap:8px;margin-bottom:14px}
+.tn-row{display:flex;align-items:center;gap:10px}
+.tn-row input{flex:1}
+.tdot{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);flex:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,220%);visibility:hidden;background:var(--ink);color:#fff;font:600 16px 'Fredoka',system-ui,sans-serif;padding:12px 20px;border-radius:14px;z-index:200;transition:transform .25s;max-width:92vw;text-align:center;pointer-events:none}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#toast.bad{background:#D7263D}
+.cf{position:fixed;top:-24px;width:11px;height:15px;z-index:300;pointer-events:none;border:1.5px solid var(--ink);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(760deg)}}
+/* ---------- editor ---------- */
+.edmeta{display:grid;gap:16px}
+.fl>span{display:block;font:600 14px 'Fredoka',system-ui,sans-serif;color:#444;margin-bottom:6px}
+.fl input,.edrow input,.mbox textarea,.psearch,#pcustom,.tn-row input{font:700 16px 'Nunito',system-ui,sans-serif;border:2.5px solid var(--ink);border-radius:12px;padding:9px 12px;width:100%;background:#fff;color:var(--ink);-webkit-appearance:none}
+.edstat{font:600 16px/1.4 'Fredoka',system-ui,sans-serif;padding:10px 14px;border-radius:14px;background:#DDF6EA;border:2.5px solid var(--ink);margin-bottom:12px}
+.edstat.low{background:#FFF1B8}
+.edhead,.edrow{display:grid;grid-template-columns:62px 1fr 1fr 40px 40px;gap:8px;align-items:center}
+.edhead{font:600 13px 'Fredoka',system-ui,sans-serif;color:#666;padding:12px 2px 6px}
+.edrow{padding:7px 0;border-top:1.5px dashed #ddd}
+.edimg{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ink);background:var(--cream);font-size:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;line-height:1}
+.edimg img{width:100%;height:100%;object-fit:cover}
+.edimg .plus{font-size:22px;color:#999}
+.ico{width:38px;height:38px;border-radius:10px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-size:16px;padding:0;color:var(--ink)}
+.ico.del:hover{background:#FFE1E1}
+@media(max-width:620px){
+ .edhead{display:none}
+ .edrow{grid-template-columns:58px 1fr 38px;grid-template-areas:"i w s" "i t d"}
+ .edrow .edimg{grid-area:i}.edrow .edw{grid-area:w}.edrow .edt{grid-area:t}.edrow .say{grid-area:s}.edrow .del{grid-area:d}
+}
+.addrow{margin-top:12px;width:100%}
+.swatch{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer;padding:0}
+.swatch.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.edicon{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--ink);background:var(--cream);font-size:29px;cursor:pointer;overflow:hidden;padding:0;line-height:1}
+.edicon img{width:100%;height:100%;object-fit:cover}
+.pgridemo{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;max-height:42vh;overflow:auto;padding:6px;border:2px solid #eee;border-radius:14px;margin:10px 0;-webkit-overflow-scrolling:touch}
+.pgridemo button img{width:44px;height:44px;object-fit:contain;display:block;margin:auto}
+.pgridemo button{font-size:28px;height:50px;border:0;background:var(--cream);border-radius:12px;cursor:pointer;padding:0}
+.pgridemo button:hover{background:var(--y)}
+.prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#pcustom{flex:1;min-width:150px;width:auto}
+.mbox textarea{min-height:200px;font:600 16px/1.5 'Nunito',system-ui,sans-serif;resize:vertical}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.help-grid div{background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:12px}
+.help-grid b{font:700 17px 'Fredoka',system-ui,sans-serif;display:block;margin-bottom:4px}
+/* ---------- print ---------- */
+#print-area{display:none}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ html,body{background:#fff!important}
+ body>*{display:none!important}
+ #print-area{display:block!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ppage{page-break-after:always;break-after:page}
+ .ppage:last-child{page-break-after:auto;break-after:auto}
+ .pgrid{display:grid;grid-template-columns:88mm 88mm;grid-auto-rows:88mm;gap:4mm;justify-content:center}
+ .pcell{display:flex;align-items:center;justify-content:center}
+ #print-area .dcard{--cs:86mm;box-shadow:none}
+ .vsheet{font-family:'Nunito',sans-serif;color:#1d1d35}
+ .vh{display:flex;align-items:center;gap:6mm;border-bottom:1mm solid #1d1d35;padding-bottom:4mm;margin-bottom:5mm}
+ .vlogo{font:700 5.5mm/1 'Fredoka',system-ui,sans-serif;background:#FFD23F;border:.8mm solid #1d1d35;border-radius:50%;width:24mm;height:24mm;display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+ .vh h1{font:700 8mm 'Fredoka',system-ui,sans-serif;margin:0}
+ .vh p{margin:1mm 0 0;font-size:4mm;font-weight:700}
+ .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+ .vc{border:.6mm solid #1d1d35;border-radius:3mm;padding:2mm;text-align:center;break-inside:avoid;page-break-inside:avoid}
+ .vi{font-size:10mm;line-height:1.15;height:13mm;display:flex;align-items:center;justify-content:center}
+ .vi img{height:12mm;width:12mm;object-fit:contain}
+ .vw{font:600 4.4mm 'Fredoka',system-ui,sans-serif;margin-top:1mm}
+ .vt{font-size:3.3mm;color:#666;font-style:italic}
+ .vline{border-bottom:.3mm dashed #999;height:6mm;margin-top:1mm}
+ .vfoot{margin-top:5mm;text-align:center;font-size:3mm;color:#888}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="logo" data-a="home" aria-label="Accueil"><img class="lg-img" src="img/logo.png" alt="DUO POP!" onerror="this.style.display='none';this.nextSibling.style.display='inline-flex'"><span class="lg-fb" style="display:none;align-items:center"><span class="lg-c c1"></span><span class="lg-c c2"></span><span class="lg-t">DUO <span>POP!</span></span></span><span class="lg-by">by BROT2YOU</span></button>
+    <div class="top-r">
+      <button class="tb" data-a="help" title="Comment jouer ?" aria-label="Aide">❓</button>
+      <button class="tb" id="bSfx" data-a="sfx" title="Effets sonores" aria-label="Effets sonores">🔔</button>
+      <button class="tb" id="bVoice" data-a="voice" title="Lecture des mots à voix haute" aria-label="Voix">🗣️</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<div id="print-area"></div>
+
+<script type="application/json" id="b2y-data">
+{
+"levels":[
+ {"id":"6e","name":"6e","sub":"A1 · découverte","color":"#FFD23F"},
+ {"id":"5e","name":"5e","sub":"A1 → A2","color":"#2EC4B6"},
+ {"id":"4e","name":"4e","sub":"A2","color":"#FF5C8A"},
+ {"id":"3e","name":"3e","sub":"A2 → B1","color":"#3A86FF"}
+],
+"themes":[
+ {"id":"animals","level":"6e","icon":"🐶","fr":"Les animaux","names":{"en":"Animals","es":"Los animales","de":"Die Tiere","it":"Gli animali"},"items":[
+  "🐶|le chien|dog|el perro|der Hund|il cane",
+  "🐱|le chat|cat|el gato|die Katze|il gatto",
+  "🐦|l'oiseau|bird|el pájaro|der Vogel|l'uccello",
+  "🐟|le poisson|fish|el pez|der Fisch|il pesce",
+  "🐴|le cheval|horse|el caballo|das Pferd|il cavallo",
+  "🐮|la vache|cow|la vaca|die Kuh|la mucca",
+  "🐷|le cochon|pig|el cerdo|das Schwein|il maiale",
+  "🐑|le mouton|sheep|la oveja|das Schaf|la pecora",
+  "🐰|le lapin|rabbit|el conejo|das Kaninchen|il coniglio",
+  "🐭|la souris|mouse|el ratón|die Maus|il topo",
+  "🦁|le lion|lion|el león|der Löwe|il leone",
+  "🐯|le tigre|tiger|el tigre|der Tiger|la tigre",
+  "🐘|l'éléphant|elephant|el elefante|der Elefant|l'elefante",
+  "🐵|le singe|monkey|el mono|der Affe|la scimmia",
+  "🐻|l'ours|bear|el oso|der Bär|l'orso",
+  "🐸|la grenouille|frog|la rana|der Frosch|la rana",
+  "🐍|le serpent|snake|la serpiente|die Schlange|il serpente",
+  "🦆|le canard|duck|el pato|die Ente|l'anatra",
+  "🐔|la poule|hen|la gallina|das Huhn|la gallina",
+  "🦉|le hibou|owl|el búho|die Eule|il gufo",
+  "🐧|le manchot|penguin|el pingüino|der Pinguin|il pinguino",
+  "🦒|la girafe|giraffe|la jirafa|die Giraffe|la giraffa",
+  "🦓|le zèbre|zebra|la cebra|das Zebra|la zebra",
+  "🐢|la tortue|turtle|la tortuga|die Schildkröte|la tartaruga",
+  "🐝|l'abeille|bee|la abeja|die Biene|l'ape",
+  "🦋|le papillon|butterfly|la mariposa|der Schmetterling|la farfalla",
+  "🕷️|l'araignée|spider|la araña|die Spinne|il ragno",
+  "🐳|la baleine|whale|la ballena|der Wal|la balena",
+  "🐬|le dauphin|dolphin|el delfín|der Delfin|il delfino",
+  "🦊|le renard|fox|el zorro|der Fuchs|la volpe",
+  "🐺|le loup|wolf|el lobo|der Wolf|il lupo",
+  "🦘|le kangourou|kangaroo|el canguro|das Känguru|il canguro"
+ ]},
+ {"id":"school","level":"6e","icon":"🎒","fr":"À l'école","names":{"en":"At school","es":"En el colegio","de":"In der Schule","it":"A scuola"},"items":[
+  "🖊️|le stylo|pen|el bolígrafo|der Kuli|la penna",
+  "✏️|le crayon à papier|pencil|el lápiz|der Bleistift|la matita",
+  "📕|le livre|book|el libro|das Buch|il libro",
+  "📓|le cahier|exercise book|el cuaderno|das Heft|il quaderno",
+  "📏|la règle|ruler|la regla|das Lineal|il righello",
+  "✂️|les ciseaux|scissors|las tijeras|die Schere|le forbici",
+  "🎒|le cartable|schoolbag|la mochila|die Schultasche|lo zaino",
+  "💻|l'ordinateur|computer|el ordenador|der Computer|il computer",
+  "🕒|l'horloge|clock|el reloj|die Uhr|l'orologio",
+  "🧑‍🏫|le professeur|teacher|el profesor|der Lehrer|l'insegnante",
+  "🖍️|le crayon de cire|crayon|la cera|der Wachsmalstift|il pastello",
+  "📄|la feuille|sheet of paper|la hoja|das Blatt|il foglio",
+  "🗺️|la carte|map|el mapa|die Landkarte|la cartina",
+  "🪑|la chaise|chair|la silla|der Stuhl|la sedia",
+  "🔔|la sonnerie|bell|el timbre|die Klingel|la campanella",
+  "🖌️|le pinceau|paintbrush|el pincel|der Pinsel|il pennello",
+  "📎|le trombone|paper clip|el clip|die Büroklammer|la graffetta",
+  "📌|la punaise|drawing pin|la chincheta|die Reißzwecke|la puntina",
+  "🔬|le microscope|microscope|el microscopio|das Mikroskop|il microscopio",
+  "🔍|la loupe|magnifying glass|la lupa|die Lupe|la lente",
+  "📅|le calendrier|calendar|el calendario|der Kalender|il calendario",
+  "🍱|la boîte repas|lunch box|la fiambrera|die Brotdose|il portapranzo",
+  "🎨|la palette|palette|la paleta|die Farbpalette|la tavolozza",
+  "🧪|l'éprouvette|test tube|el tubo de ensayo|das Reagenzglas|la provetta",
+  "📐|l'équerre|set square|la escuadra|das Geodreieck|la squadra",
+  "🎵|la note de musique|music note|la nota musical|die Note|la nota",
+  "✉️|la lettre|letter|la carta|der Brief|la lettera",
+  "🧑‍🎓|l'élève|student|el alumno|der Schüler|lo studente",
+  "🗑️|la poubelle|bin|la papelera|der Mülleimer|il cestino",
+  "📝|les devoirs|homework|los deberes|die Hausaufgaben|i compiti",
+  "❓|la question|question|la pregunta|die Frage|la domanda",
+  "🏫|l'école|school|el colegio|die Schule|la scuola"
+ ]},
+ {"id":"food","level":"5e","icon":"🍕","fr":"La nourriture","names":{"en":"Food & drinks","es":"Comida y bebidas","de":"Essen und Trinken","it":"Cibo e bevande"},"items":[
+  "🍎|la pomme|apple|la manzana|der Apfel|la mela",
+  "🍌|la banane|banana|el plátano|die Banane|la banana",
+  "🍊|l'orange|orange|la naranja|die Orange|l'arancia",
+  "🍓|la fraise|strawberry|la fresa|die Erdbeere|la fragola",
+  "🍇|le raisin|grapes|las uvas|die Trauben|l'uva",
+  "🍐|la poire|pear|la pera|die Birne|la pera",
+  "🍒|les cerises|cherries|las cerezas|die Kirschen|le ciliegie",
+  "🍋|le citron|lemon|el limón|die Zitrone|il limone",
+  "🍉|la pastèque|watermelon|la sandía|die Wassermelone|l'anguria",
+  "🥕|la carotte|carrot|la zanahoria|die Karotte|la carota",
+  "🍅|la tomate|tomato|el tomate|die Tomate|il pomodoro",
+  "🥔|la pomme de terre|potato|la patata|die Kartoffel|la patata",
+  "🌽|le maïs|corn|el maíz|der Mais|il mais",
+  "🍞|le pain|bread|el pan|das Brot|il pane",
+  "🧀|le fromage|cheese|el queso|der Käse|il formaggio",
+  "🥚|l'œuf|egg|el huevo|das Ei|l'uovo",
+  "🥛|le lait|milk|la leche|die Milch|il latte",
+  "💧|l'eau|water|el agua|das Wasser|l'acqua",
+  "🍰|le gâteau|cake|la tarta|der Kuchen|la torta",
+  "🍕|la pizza|pizza|la pizza|die Pizza|la pizza",
+  "🍦|la glace|ice cream|el helado|das Eis|il gelato",
+  "🍫|le chocolat|chocolate|el chocolate|die Schokolade|il cioccolato",
+  "🥪|le sandwich|sandwich|el sándwich|das Sandwich|il panino",
+  "🍔|le hamburger|burger|la hamburguesa|der Hamburger|l'hamburger",
+  "🍟|les frites|chips|las patatas fritas|die Pommes|le patatine",
+  "🍚|le riz|rice|el arroz|der Reis|il riso",
+  "🥗|la salade|salad|la ensalada|der Salat|l'insalata",
+  "🍲|la soupe|soup|la sopa|die Suppe|la zuppa",
+  "🍪|le biscuit|biscuit|la galleta|der Keks|il biscotto",
+  "🍵|le thé|tea|el té|der Tee|il tè",
+  "🍯|le miel|honey|la miel|der Honig|il miele",
+  "🥞|les crêpes|pancakes|las tortitas|die Pfannkuchen|i pancake"
+ ]},
+ {"id":"hobbies","level":"5e","icon":"⚽","fr":"Sports et loisirs","names":{"en":"Sports & hobbies","es":"Deportes y aficiones","de":"Sport und Hobbys","it":"Sport e passatempi"},"items":[
+  "⚽|le football|football|el fútbol|der Fußball|il calcio",
+  "🏀|le basket|basketball|el baloncesto|der Basketball|la pallacanestro",
+  "🎾|le tennis|tennis|el tenis|das Tennis|il tennis",
+  "🏉|le rugby|rugby|el rugby|das Rugby|il rugby",
+  "🏐|le volley|volleyball|el voleibol|der Volleyball|la pallavolo",
+  "🏊|la natation|swimming|la natación|das Schwimmen|il nuoto",
+  "🚴|le cyclisme|cycling|el ciclismo|das Radfahren|il ciclismo",
+  "🏇|l'équitation|horse riding|la equitación|das Reiten|l'equitazione",
+  "⛷️|le ski|skiing|el esquí|das Skifahren|lo sci",
+  "🛹|le skate|skateboarding|el monopatín|das Skateboarden|lo skateboard",
+  "🥋|le judo|judo|el judo|das Judo|il judo",
+  "🥊|la boxe|boxing|el boxeo|das Boxen|il pugilato",
+  "🏓|le ping-pong|table tennis|el ping-pong|das Tischtennis|il ping-pong",
+  "🤸|la gymnastique|gymnastics|la gimnasia|das Turnen|la ginnastica",
+  "🏄|le surf|surfing|el surf|das Surfen|il surf",
+  "🎣|la pêche|fishing|la pesca|das Angeln|la pesca",
+  "🎸|la guitare|guitar|la guitarra|die Gitarre|la chitarra",
+  "🎹|le piano|piano|el piano|das Klavier|il pianoforte",
+  "🥁|la batterie|drums|la batería|das Schlagzeug|la batteria",
+  "🎻|le violon|violin|el violín|die Geige|il violino",
+  "🎤|le chant|singing|el canto|das Singen|il canto",
+  "💃|la danse|dancing|el baile|das Tanzen|la danza",
+  "🖼️|la peinture|painting|la pintura|das Malen|la pittura",
+  "📷|la photo|photography|la fotografía|das Fotografieren|la fotografia",
+  "🎮|les jeux vidéo|video games|los videojuegos|die Videospiele|i videogiochi",
+  "📖|la lecture|reading|la lectura|das Lesen|la lettura",
+  "🎬|le cinéma|cinema|el cine|das Kino|il cinema",
+  "♟️|les échecs|chess|el ajedrez|das Schach|gli scacchi",
+  "🧗|l'escalade|climbing|la escalada|das Klettern|l'arrampicata",
+  "🏕️|le camping|camping|el camping|das Camping|il campeggio",
+  "🎲|les jeux de société|board games|los juegos de mesa|die Brettspiele|i giochi da tavolo",
+  "⛸️|le patinage|ice skating|el patinaje|das Eislaufen|il pattinaggio"
+ ]},
+ {"id":"town","level":"4e","icon":"🚌","fr":"La ville et les transports","names":{"en":"Town & transport","es":"La ciudad y el transporte","de":"Stadt und Verkehr","it":"Città e trasporti"},"items":[
+  "🚗|la voiture|car|el coche|das Auto|la macchina",
+  "🚌|le bus|bus|el autobús|der Bus|l'autobus",
+  "🚲|le vélo|bike|la bici|das Fahrrad|la bici",
+  "🚆|le train|train|el tren|der Zug|il treno",
+  "✈️|l'avion|plane|el avión|das Flugzeug|l'aereo",
+  "🚢|le bateau|ship|el barco|das Schiff|la nave",
+  "🚕|le taxi|taxi|el taxi|das Taxi|il taxi",
+  "🚇|le métro|underground|el metro|die U-Bahn|la metropolitana",
+  "🏍️|la moto|motorbike|la moto|das Motorrad|la moto",
+  "🚁|l'hélicoptère|helicopter|el helicóptero|der Hubschrauber|l'elicottero",
+  "🚒|le camion de pompiers|fire engine|el camión de bomberos|das Feuerwehrauto|il camion dei pompieri",
+  "🚑|l'ambulance|ambulance|la ambulancia|der Krankenwagen|l'ambulanza",
+  "🚓|la voiture de police|police car|el coche de policía|das Polizeiauto|l'auto della polizia",
+  "🚦|le feu tricolore|traffic lights|el semáforo|die Ampel|il semaforo",
+  "🏠|la maison|house|la casa|das Haus|la casa",
+  "🏥|l'hôpital|hospital|el hospital|das Krankenhaus|l'ospedale",
+  "🏦|la banque|bank|el banco|die Bank|la banca",
+  "🏨|l'hôtel|hotel|el hotel|das Hotel|l'albergo",
+  "🏪|le magasin|shop|la tienda|der Laden|il negozio",
+  "🏛️|le musée|museum|el museo|das Museum|il museo",
+  "⛪|l'église|church|la iglesia|die Kirche|la chiesa",
+  "🏰|le château|castle|el castillo|die Burg|il castello",
+  "🏟️|le stade|stadium|el estadio|das Stadion|lo stadio",
+  "🎡|la grande roue|big wheel|la noria|das Riesenrad|la ruota panoramica",
+  "🏞️|le parc|park|el parque|der Park|il parco",
+  "🌉|le pont|bridge|el puente|die Brücke|il ponte",
+  "🗼|la tour|tower|la torre|der Turm|la torre",
+  "📮|la boîte aux lettres|postbox|el buzón|der Briefkasten|la buca delle lettere",
+  "🅿️|le parking|car park|el aparcamiento|der Parkplatz|il parcheggio",
+  "🛒|le supermarché|supermarket|el supermercado|der Supermarkt|il supermercato",
+  "🍽️|le restaurant|restaurant|el restaurante|das Restaurant|il ristorante",
+  "🚉|la gare|station|la estación|der Bahnhof|la stazione"
+ ]},
+ {"id":"clothes","level":"4e","icon":"👕","fr":"Les vêtements","names":{"en":"Clothes & accessories","es":"Ropa y complementos","de":"Kleidung und Accessoires","it":"Vestiti e accessori"},"items":[
+  "👕|le tee-shirt|T-shirt|la camiseta|das T-Shirt|la maglietta",
+  "👖|le jean|jeans|los vaqueros|die Jeans|i jeans",
+  "👗|la robe|dress|el vestido|das Kleid|il vestito",
+  "👔|la chemise|shirt|la camisa|das Hemd|la camicia",
+  "🧥|le manteau|coat|el abrigo|der Mantel|il cappotto",
+  "🧣|l'écharpe|scarf|la bufanda|der Schal|la sciarpa",
+  "🧤|les gants|gloves|los guantes|die Handschuhe|i guanti",
+  "🧦|les chaussettes|socks|los calcetines|die Socken|i calzini",
+  "👟|les baskets|trainers|las zapatillas|die Turnschuhe|le scarpe da ginnastica",
+  "👞|les chaussures|shoes|los zapatos|die Schuhe|le scarpe",
+  "👢|les bottes|boots|las botas|die Stiefel|gli stivali",
+  "👠|les talons|high heels|los tacones|die Stöckelschuhe|i tacchi",
+  "🩳|le short|shorts|los pantalones cortos|die Shorts|i pantaloncini",
+  "👙|le bikini|bikini|el bikini|der Bikini|il bikini",
+  "🩱|le maillot de bain|swimsuit|el bañador|der Badeanzug|il costume da bagno",
+  "🎩|le haut-de-forme|top hat|el sombrero de copa|der Zylinder|il cilindro",
+  "🧢|la casquette|cap|la gorra|die Kappe|il berretto",
+  "👒|le chapeau|hat|el sombrero|der Hut|il cappello",
+  "👑|la couronne|crown|la corona|die Krone|la corona",
+  "👓|les lunettes|glasses|las gafas|die Brille|gli occhiali",
+  "🕶️|les lunettes de soleil|sunglasses|las gafas de sol|die Sonnenbrille|gli occhiali da sole",
+  "⌚|la montre|watch|el reloj|die Armbanduhr|l'orologio",
+  "👜|le sac à main|handbag|el bolso|die Handtasche|la borsetta",
+  "💍|la bague|ring|el anillo|der Ring|l'anello",
+  "🧳|la valise|suitcase|la maleta|der Koffer|la valigia",
+  "👛|le porte-monnaie|purse|el monedero|der Geldbeutel|il borsellino",
+  "🌂|le parapluie|umbrella|el paraguas|der Regenschirm|l'ombrello",
+  "👘|le kimono|kimono|el kimono|der Kimono|il kimono",
+  "👚|le chemisier|blouse|la blusa|die Bluse|la camicetta",
+  "🩲|le slip|underpants|los calzoncillos|die Unterhose|le mutande",
+  "🥻|le sari|sari|el sari|der Sari|il sari",
+  "🎀|le nœud|bow|el lazo|die Schleife|il fiocco"
+ ]},
+ {"id":"nature","level":"3e","icon":"🌍","fr":"Nature et météo","names":{"en":"Nature & weather","es":"Naturaleza y tiempo","de":"Natur und Wetter","it":"Natura e meteo"},"items":[
+  "☀️|le soleil|sun|el sol|die Sonne|il sole",
+  "🌧️|la pluie|rain|la lluvia|der Regen|la pioggia",
+  "❄️|la neige|snow|la nieve|der Schnee|la neve",
+  "🌈|l'arc-en-ciel|rainbow|el arcoíris|der Regenbogen|l'arcobaleno",
+  "⚡|l'éclair|lightning|el rayo|der Blitz|il fulmine",
+  "🌪️|la tornade|tornado|el tornado|der Tornado|il tornado",
+  "☁️|le nuage|cloud|la nube|die Wolke|la nuvola",
+  "💨|le vent|wind|el viento|der Wind|il vento",
+  "🌙|la lune|moon|la luna|der Mond|la luna",
+  "⭐|l'étoile|star|la estrella|der Stern|la stella",
+  "🌍|la Terre|Earth|la Tierra|die Erde|la Terra",
+  "🌳|l'arbre|tree|el árbol|der Baum|l'albero",
+  "🌸|la fleur|flower|la flor|die Blume|il fiore",
+  "🍂|les feuilles|leaves|las hojas|die Blätter|le foglie",
+  "🌵|le cactus|cactus|el cactus|der Kaktus|il cactus",
+  "🍄|le champignon|mushroom|la seta|der Pilz|il fungo",
+  "⛰️|la montagne|mountain|la montaña|der Berg|la montagna",
+  "🌋|le volcan|volcano|el volcán|der Vulkan|il vulcano",
+  "🏝️|l'île|island|la isla|die Insel|l'isola",
+  "🌊|la vague|wave|la ola|die Welle|l'onda",
+  "🏜️|le désert|desert|el desierto|die Wüste|il deserto",
+  "🔥|le feu|fire|el fuego|das Feuer|il fuoco",
+  "♻️|le recyclage|recycling|el reciclaje|das Recycling|il riciclo",
+  "🌱|la plante|plant|la planta|die Pflanze|la pianta",
+  "🌲|la forêt|forest|el bosque|der Wald|la foresta",
+  "🏖️|la plage|beach|la playa|der Strand|la spiaggia",
+  "🌡️|la température|temperature|la temperatura|die Temperatur|la temperatura",
+  "💡|l'ampoule|light bulb|la bombilla|die Glühbirne|la lampadina",
+  "🪨|le rocher|rock|la roca|der Felsen|la roccia",
+  "🏭|l'usine|factory|la fábrica|die Fabrik|la fabbrica",
+  "🧊|la glace|ice|el hielo|das Eis|il ghiaccio",
+  "🌅|le lever de soleil|sunrise|el amanecer|der Sonnenaufgang|l'alba"
+ ]},
+ {"id":"tech","level":"3e","icon":"📱","fr":"Technologie et médias","names":{"en":"Tech & media","es":"Tecnología y medios","de":"Technik und Medien","it":"Tecnologia e media"},"items":[
+  "📱|le smartphone|smartphone|el móvil|das Handy|il cellulare",
+  "💻|l'ordinateur portable|laptop|el portátil|der Laptop|il portatile",
+  "🖥️|l'ordinateur|computer|el ordenador|der Computer|il computer",
+  "⌨️|le clavier|keyboard|el teclado|die Tastatur|la tastiera",
+  "🖱️|la souris|mouse|el ratón|die Maus|il mouse",
+  "🖨️|l'imprimante|printer|la impresora|der Drucker|la stampante",
+  "📺|la télé|TV|la tele|der Fernseher|la TV",
+  "📻|la radio|radio|la radio|das Radio|la radio",
+  "🎧|le casque|headphones|los auriculares|die Kopfhörer|le cuffie",
+  "📷|l'appareil photo|camera|la cámara|die Kamera|la fotocamera",
+  "🎥|la caméra|video camera|la videocámara|die Videokamera|la videocamera",
+  "🎮|la manette|controller|el mando|der Controller|il controller",
+  "🕹️|le joystick|joystick|el joystick|der Joystick|il joystick",
+  "🔋|la batterie|battery|la batería|der Akku|la batteria",
+  "🔌|la prise|plug|el enchufe|der Stecker|la spina",
+  "💾|la disquette|floppy disk|el disquete|die Diskette|il floppy",
+  "💿|le CD|CD|el CD|die CD|il CD",
+  "📡|l'antenne parabolique|satellite dish|la antena parabólica|die Satellitenschüssel|la parabola",
+  "🛰️|le satellite|satellite|el satélite|der Satellit|il satellite",
+  "🚀|la fusée|rocket|el cohete|die Rakete|il razzo",
+  "🤖|le robot|robot|el robot|der Roboter|il robot",
+  "📧|l'e-mail|email|el correo electrónico|die E-Mail|l'email",
+  "💬|le message|message|el mensaje|die Nachricht|il messaggio",
+  "🔒|le mot de passe|password|la contraseña|das Passwort|la password",
+  "📰|le journal|newspaper|el periódico|die Zeitung|il giornale",
+  "🔎|la recherche|search|la búsqueda|die Suche|la ricerca",
+  "👍|le like|like|el like|das Like|il like",
+  "📶|le wifi|Wi-Fi|el wifi|das WLAN|il wi-fi",
+  "🔦|la lampe de poche|torch|la linterna|die Taschenlampe|la torcia",
+  "⏰|le réveil|alarm clock|el despertador|der Wecker|la sveglia",
+  "🎙️|le micro|microphone|el micrófono|das Mikrofon|il microfono",
+  "🔔|la notification|notification|la notificación|die Benachrichtigung|la notifica"
+ ]}
+],
+"pics":["animals-01", "animals-02", "animals-03", "animals-04", "animals-05", "animals-06", "animals-07", "animals-08", "animals-09", "animals-10", "animals-11", "animals-12", "animals-13", "animals-14", "animals-15", "animals-16", "animals-17", "animals-18", "animals-19", "animals-20", "animals-21", "animals-22", "animals-23", "animals-24", "animals-25", "animals-26", "animals-27", "animals-28", "animals-29", "animals-30", "animals-31", "animals-32", "back-round", "back-square", "food-01", "food-02", "food-03", "food-04", "food-05", "food-06", "food-07", "food-08", "food-09", "food-10", "food-11", "food-12", "food-13", "food-14", "food-15", "food-16", "food-25", "food-26", "food-27", "food-28", "food-29", "food-30", "food-31", "food-32", "hobbies-01", "hobbies-02", "hobbies-03", "hobbies-04", "hobbies-05", "hobbies-06", "hobbies-07", "hobbies-08", "hobbies-09", "hobbies-10", "hobbies-11", "hobbies-12", "hobbies-13", "hobbies-14", "hobbies-15", "hobbies-16", "icon-all", "icon-animals", "icon-app", "icon-clothes", "icon-create", "icon-food", "icon-hobbies", "icon-import", "icon-nature", "icon-school", "icon-tech", "icon-town", "logo", "school-01", "school-02", "school-03", "school-04", "school-05", "school-06", "school-07", "school-08", "school-09", "school-10", "school-11", "school-12", "school-13", "school-14", "school-15", "school-16", "school-17", "school-18", "school-19", "school-20", "school-21", "school-22", "school-23", "school-24", "school-25", "school-26", "school-27", "school-28", "school-29", "school-30", "school-31", "school-32", "tech-25", "tech-26", "tech-27", "tech-28", "tech-29", "tech-30", "tech-31", "tech-32"],
+"extras":[
+ "😀|le sourire|smile","😢|triste|sad","😡|en colère|angry","😱|la peur|scared","😴|dormir|sleep","🤒|malade|ill","😂|rire|laugh","😍|amoureux|in love","🤔|réfléchir|think","😎|cool|cool",
+ "👋|bonjour|hello","👍|d'accord|ok","👏|applaudir|clap","💪|fort|strong","🙏|merci|thank you","❤️|le cœur|heart","👶|le bébé|baby","👦|le garçon|boy","👧|la fille|girl","👵|la grand-mère|grandmother",
+ "👴|le grand-père|grandfather","👨‍👩‍👧|la famille|family","👮|le policier|police officer","🧑‍⚕️|le médecin|doctor","🧑‍🍳|le cuisinier|cook","🧑‍🚒|le pompier|firefighter","🧑‍🔬|le scientifique|scientist","🧑‍🌾|l'agriculteur|farmer","🧑‍🎨|l'artiste|artist","🧑‍🚀|l'astronaute|astronaut",
+ "🦸|le super-héros|superhero","🧙|le magicien|wizard","👻|le fantôme|ghost","🎃|la citrouille|pumpkin","🎄|le sapin de Noël|Christmas tree","🎅|le Père Noël|Father Christmas","🎁|le cadeau|present","🎂|le gâteau d'anniversaire|birthday cake","🎉|la fête|party","🐣|Pâques|Easter",
+ "🐉|le dragon|dragon","🦄|la licorne|unicorn","🦖|le dinosaure|dinosaur","⚓|l'ancre|anchor","🗽|la statue de la Liberté|Statue of Liberty","🔑|la clé|key","🚪|la porte|door","🛏️|le lit|bed","🛁|la baignoire|bath","🚿|la douche|shower",
+ "🧸|l'ours en peluche|teddy bear","🪁|le cerf-volant|kite","🎈|le ballon|balloon","📦|le colis|parcel","💰|l'argent|money","🧭|la boussole|compass","⏳|le sablier|hourglass","🔨|le marteau|hammer","🧲|l'aimant|magnet","🧼|le savon|soap",
+ "👁️|l'œil|eye","👂|l'oreille|ear","👃|le nez|nose","👄|la bouche|mouth","✋|la main|hand","🦶|le pied|foot","🦷|la dent|tooth","🧠|le cerveau|brain","🍀|le trèfle|clover","🌻|le tournesol|sunflower",
+ "🦀|le crabe|crab","🐙|la pieuvre|octopus","🦈|le requin|shark","🐞|la coccinelle|ladybird","🐌|l'escargot|snail","🦔|le hérisson|hedgehog","🐿️|l'écureuil|squirrel","🌞|le soleil souriant|smiling sun","🍿|le pop-corn|popcorn","🥐|le croissant|croissant"
+]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     DUO POP! — by BROT2YOU
+     Jeu de cartes à symbole commun pour la classe de langues.
+     ES5 uniquement (compatibilité iOS Safari).
+     ========================================================= */
+
+  var D = JSON.parse(document.getElementById('b2y-data').textContent);
+
+  var LIDX = { fr: 1, en: 2, es: 3, de: 4, it: 5 };
+  var LANGS = {
+    en: { name: 'English', short: 'EN', tts: 'en-GB', color: '#3A86FF', hello: 'Hello! Find the match!' },
+    es: { name: 'Español', short: 'ES', tts: 'es-ES', color: '#FF8C42', hello: '¡Hola! ¡Encuentra el símbolo!' },
+    de: { name: 'Deutsch', short: 'DE', tts: 'de-DE', color: '#FFD23F', hello: 'Hallo! Finde das Symbol!' },
+    it: { name: 'Italiano', short: 'IT', tts: 'it-IT', color: '#2EC4B6', hello: 'Ciao! Trova il simbolo!' },
+    fr: { name: 'Français', short: 'FR', tts: 'fr-FR', color: '#FF5C8A', hello: 'Salut !' },
+    xx: { name: 'Autre langue', short: '··', tts: '', color: '#8E6CFF', hello: '' }
+  };
+  var TARGETS = ['en', 'es', 'de', 'it'];
+  var ARTS = {
+    fr: /^(le |la |les |l'|l’|un |une )/i,
+    es: /^(el |la |los |las |un |una )/i,
+    de: /^(der |die |das |ein |eine )/i,
+    it: /^(il |lo |la |i |gli |le |l'|l’|un |una |uno )/i,
+    en: /^(the |a |an )/i
+  };
+  var PASTELS = ['#FFF1B8', '#FFD6E2', '#CDF3EE', '#D8E6FF', '#FFE0C7', '#E6DCFF', '#D5F5E3', '#FFE9F7'];
+  var INKS = ['#E63946', '#1D6FD6', '#0E9A87', '#E57A12', '#7B3FD1', '#D6336C', '#2B8A3E', '#1d1d35'];
+  var RIMS = ['#FFD23F', '#FF5C8A', '#2EC4B6', '#3A86FF', '#FF8C42', '#8E6CFF', '#3DBE7A'];
+  var DECKCOLORS = ['#FFD23F', '#FF5C8A', '#2EC4B6', '#3A86FF', '#FF8C42', '#8E6CFF', '#3DBE7A'];
+  var TEAMC = ['#FF5C8A', '#3A86FF', '#FFD23F', '#2EC4B6'];
+  var TEAMD = ['Équipe Rose', 'Équipe Bleue', 'Équipe Jaune', 'Équipe Turquoise'];
+
+  /* Plans projectifs d'ordre premier p : p²+p+1 cartes, p+1 symboles/carte */
+  var ORDERS = [
+    { p: 2, k: 3, n: 7 },
+    { p: 3, k: 4, n: 13 },
+    { p: 5, k: 6, n: 31 },
+    { p: 7, k: 8, n: 57 }
+  ];
+  /* Emplacements des symboles (en % du diamètre de la carte) */
+  var SLOTS = {
+    3: { c: 0, r: 25, rd: 40, ring: 3 },
+    4: { c: 30, r: 31, rd: 30, ring: 3 },
+    6: { c: 30, r: 32, rd: 29, ring: 5 },
+    8: { c: 28, r: 34, rd: 25, ring: 7 }
+  };
+  /* Cartes carrées : grille légèrement décalée (x, y en %) */
+  var SQ = {
+    3: { d: 40, w: 46, p: [[50, 27], [27, 72], [73, 72]] },
+    4: { d: 42, w: 44, p: [[27, 27], [73, 27], [27, 73], [73, 73]] },
+    6: { d: 30, w: 43, p: [[28, 19], [72, 19], [28, 50], [72, 50], [28, 81], [72, 81]] },
+    8: { d: 28, w: 31, p: [[18, 19], [50, 19], [82, 19], [33, 50], [67, 50], [18, 81], [50, 81], [82, 81]] }
+  };
+
+  var KEY = 'duopop_v1';
+  var DEF = { shape: 'round', display: 'split', maxK: 6, rotation: 'light', sizes: 'vary', style: 'pop', ink: 'multi', articles: true, font: 'round', sfx: true, voice: true, facing: false, timer: 0 };
+  var S = { lang: 'en', settings: clone(DEF), decks: [], scores: {}, teams: null };
+  var view = { name: 'home' };
+  var G = null;
+  var lastStart = null;
+  var pendingYes = null;
+  var HOMEPACK = null;
+
+  /* ---------------- utilitaires ---------------- */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function uid() { return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function scrollYPos() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function matches(el, sel) {
+    var f = el.matches || el.webkitMatchesSelector || el.msMatchesSelector;
+    return f ? f.call(el, sel) : false;
+  }
+  function closest(el, sel) {
+    while (el && el.nodeType === 1) {
+      if (matches(el, sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function fold(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[àâäá]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îïí]/g, 'i')
+      .replace(/[ôöó]/g, 'o').replace(/[ùûüú]/g, 'u').replace(/ç/g, 'c')
+      .replace(/œ/g, 'oe').replace(/ñ/g, 'n').replace(/ß/g, 'ss');
+  }
+  function clean(txt, lang) {
+    txt = String(txt || '').replace(/^\s+|\s+$/g, '');
+    if (!S.settings.articles && ARTS[lang]) {
+      var t2 = txt.replace(ARTS[lang], '');
+      if (t2) txt = t2;
+    }
+    return txt;
+  }
+  function isImgData(s) { return /^data:image\//.test(s || '') || /^img\/[\w-]+\.png$/.test(s || ''); }
+  var PICS = {};
+  (D.pics || []).forEach(function (n) { PICS[n] = 1; });
+  function pic(name, fallback) { return PICS[name] ? 'img/' + name + '.png' : fallback; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function iconHTML(v) { return isImgData(v) ? '<img src="' + v + '" alt="">' : esc(v); }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function slug(s) {
+    return fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'jeu';
+  }
+
+  /* ---------------- stockage ---------------- */
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o.lang && LANGS[o.lang] && TARGETS.indexOf(o.lang) > -1) S.lang = o.lang;
+      if (o.settings) {
+        if (!o.settings.v2) { o.settings.display = 'split'; }
+        for (var k in DEF) {
+          if (DEF.hasOwnProperty(k) && o.settings.hasOwnProperty(k)) S.settings[k] = o.settings[k];
+        }
+      }
+      if (o.decks && o.decks.length) S.decks = o.decks;
+      if (o.scores) S.scores = o.scores;
+      if (o.teams) S.teams = o.teams;
+    } catch (e) { /* données illisibles : on repart à zéro */ }
+  }
+  function save() {
+    try {
+      S.settings.v2 = 1;
+      localStorage.setItem(KEY, JSON.stringify({ lang: S.lang, settings: S.settings, decks: S.decks, scores: S.scores, teams: S.teams }));
+      return true;
+    } catch (e) {
+      toast('⚠️ Mémoire du navigateur pleine : allège les images ou exporte tes jeux.', true);
+      return false;
+    }
+  }
+  var saveT = null;
+  function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 400); }
+
+  /* ---------------- sons & voix ---------------- */
+  var AC = null;
+  function ac() {
+    if (!AC) {
+      try { var C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } catch (e) { AC = null; }
+    }
+    if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+    return AC;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    var a = AC; if (!a) return;
+    try {
+      var t = a.currentTime + (delay || 0);
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+  function sfx(kind) {
+    if (!S.settings.sfx || !ac()) return;
+    if (kind === 'ok') { tone(660, 0.1, 'triangle', 0.2); tone(990, 0.16, 'triangle', 0.2, 0.08); }
+    else if (kind === 'bad') { tone(180, 0.22, 'sawtooth', 0.09); tone(140, 0.25, 'sawtooth', 0.08, 0.1); }
+    else if (kind === 'tick') { tone(880, 0.06, 'square', 0.06); }
+    else if (kind === 'go') { tone(523, 0.12, 'triangle', 0.2); tone(784, 0.2, 'triangle', 0.2, 0.1); }
+    else if (kind === 'point') { tone(784, 0.1, 'triangle', 0.2); tone(1047, 0.1, 'triangle', 0.2, 0.08); tone(1319, 0.18, 'triangle', 0.2, 0.16); }
+    else if (kind === 'win') {
+      var n = [523, 659, 784, 1047, 784, 1047];
+      for (var i = 0; i < n.length; i++) tone(n[i], 0.16, 'triangle', 0.18, i * 0.11);
+    }
+  }
+  var VOICES = [];
+  function loadVoices() { try { VOICES = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { VOICES = []; } }
+  if (window.speechSynthesis) {
+    loadVoices();
+    try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+  }
+  function pickVoice(code) {
+    if (!VOICES.length) loadVoices();
+    var c = code.toLowerCase(), pre = c.slice(0, 2), best = null, i, l;
+    for (i = 0; i < VOICES.length; i++) { l = String(VOICES[i].lang).toLowerCase().replace('_', '-'); if (l === c) return VOICES[i]; }
+    for (i = 0; i < VOICES.length; i++) { l = String(VOICES[i].lang).toLowerCase(); if (l.slice(0, 2) === pre) { best = VOICES[i]; break; } }
+    return best;
+  }
+  function speak(text, lang) {
+    if (!S.settings.voice || !window.speechSynthesis || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text));
+      var code = (LANGS[lang] && LANGS[lang].tts) || '';
+      if (code) { u.lang = code; var v = pickVoice(code); if (v) u.voice = v; }
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  /* ---------------- packs ---------------- */
+  function levelById(id) { for (var i = 0; i < D.levels.length; i++) if (D.levels[i].id === id) return D.levels[i]; return null; }
+  function themesOf(lv) { return D.themes.filter(function (t) { return t.level === lv; }); }
+  function themeById(id) { for (var i = 0; i < D.themes.length; i++) if (D.themes[i].id === id) return D.themes[i]; return null; }
+  function deckById(id) { for (var i = 0; i < S.decks.length; i++) if (S.decks[i].id === id) return S.decks[i]; return null; }
+  function itemsFromThemes(ths, lang) {
+    var out = [];
+    ths.forEach(function (t) {
+      t.items.forEach(function (s, i) {
+        var a = s.split('|');
+        out.push({ id: t.id + '-' + i, img: pic(t.id + '-' + pad2(i + 1), a[0]), emo: a[0], w: a[LIDX[lang]], tr: a[1] });
+      });
+    });
+    return out;
+  }
+  function getPack(id) {
+    var p = String(id).split(':');
+    if (p[0] === 'off') {
+      var lv = levelById(p[1]); if (!lv) return null;
+      var all = p[2] === 'all';
+      var ths = all ? themesOf(lv.id) : [themeById(p[2])];
+      if (!ths[0]) return null;
+      return {
+        id: id, official: true, level: lv, lang: S.lang, color: lv.color,
+        icon: all ? pic('icon-all', '🌟') : pic('icon-' + ths[0].id, ths[0].icon),
+        title: all ? ('Pack complet ' + lv.name) : ths[0].fr,
+        sub: all ? ths.map(function (t) { return t.names[S.lang]; }).join(' + ') : ths[0].names[S.lang],
+        items: itemsFromThemes(ths, S.lang)
+      };
+    }
+    if (p[0] === 'my') {
+      var d = deckById(p[1]); if (!d) return null;
+      var lang = LANGS[d.lang] ? d.lang : 'xx';
+      return {
+        id: id, official: false, deck: d, lang: lang, color: d.color || '#8E6CFF', icon: d.icon || '🎴',
+        title: d.name || 'Mon jeu', sub: LANGS[lang].name + ' · jeu personnalisé',
+        items: d.items.filter(function (it) {
+          return (it.w && String(it.w).replace(/\s/g, '')) || it.img;
+        }).map(function (it) {
+          return { id: it.id, img: it.img || '', w: String(it.w || '').replace(/^\s+|\s+$/g, ''), tr: String(it.tr || '').replace(/^\s+|\s+$/g, '') };
+        })
+      };
+    }
+    return null;
+  }
+
+  /* ---------------- moteur de cartes ---------------- */
+  function planeCards(p) {
+    var cards = [], i, j, k, c;
+    c = []; for (i = 0; i <= p; i++) c.push(i); cards.push(c);
+    for (j = 0; j < p; j++) { c = [0]; for (k = 0; k < p; k++) c.push(p + 1 + j * p + k); cards.push(c); }
+    for (i = 0; i < p; i++) {
+      for (j = 0; j < p; j++) {
+        c = [i + 1];
+        for (k = 0; k < p; k++) c.push(p + 1 + k * p + ((i * k + j) % p));
+        cards.push(c);
+      }
+    }
+    return cards;
+  }
+  function effOrder(n, maxK) {
+    var best = null;
+    ORDERS.forEach(function (o) { if (o.n <= n && o.k <= maxK) best = o; });
+    if (!best && n >= 7) best = ORDERS[0];
+    return best;
+  }
+  function makeLayout(k) {
+    var sl = SLOTS[k], out = [], off = Math.random() * 360, st = S.settings;
+    function f() { return st.sizes === 'vary' ? rnd(0.86, 1.06) : 1; }
+    function r() {
+      if (st.rotation === 'none') return 0;
+      if (st.rotation === 'light') return Math.round(rnd(-28, 28));
+      return Math.round(rnd(0, 360));
+    }
+    if (st.shape === 'square') {
+      var q = SQ[k];
+      for (var j = 0; j < q.p.length; j++) { var fj = f(); out.push({ x: q.p[j][0] + rnd(-1.2, 1.2), y: q.p[j][1] + rnd(-1.2, 1.2), d: q.d * fj, w: q.w * fj, rot: r() }); }
+      return out;
+    }
+    if (sl.c) out.push({ x: 50, y: 50, d: sl.c * f(), rot: r() });
+    for (var i = 0; i < sl.ring; i++) {
+      var a = (off + i * 360 / sl.ring) * Math.PI / 180;
+      out.push({ x: 50 + sl.r * Math.cos(a), y: 50 + sl.r * Math.sin(a), d: sl.rd * f(), rot: r() });
+    }
+    return out;
+  }
+  function makeCard(syms, idx, pack) {
+    var st = S.settings.style, bg = '#fff', rim = '#1d1d35', mix = {};
+    syms.forEach(function (s) { mix[s.id] = Math.random() < 0.5; });
+    if (st === 'pop') bg = PASTELS[idx % PASTELS.length];
+    else if (st === 'pastel') { bg = PASTELS[idx % PASTELS.length]; rim = pack.color; }
+    else if (st === 'rainbow') rim = RIMS[idx % RIMS.length];
+    return { syms: syms, lay: makeLayout(syms.length), mix: mix, bg: bg, rim: rim, n: idx };
+  }
+  function buildDeck(pack) {
+    var o = effOrder(pack.items.length, S.settings.maxK);
+    if (!o) return null;
+    var sel = shuffle(pack.items.slice()).slice(0, o.n);
+    var cards = planeCards(o.p).map(function (c, ci) {
+      return makeCard(shuffle(c.map(function (i) { return sel[i]; })), ci, pack);
+    });
+    return { order: o, cards: shuffle(cards), symbols: sel };
+  }
+  function common(a, b) {
+    for (var i = 0; i < a.syms.length; i++) {
+      for (var j = 0; j < b.syms.length; j++) if (a.syms[i].id === b.syms[j].id) return a.syms[i];
+    }
+    return null;
+  }
+
+  /* ---------------- rendu des cartes ---------------- */
+  function fitFont(txt, d, cap, hgt) {
+    var hh = hgt || d;
+    var words = txt.split(/\s+/), longest = 0, i;
+    for (i = 0; i < words.length; i++) if (words[i].length > longest) longest = words[i].length;
+    var lines = (words.length > 1 && txt.length > 9) ? 2 : 1;
+    var per = Math.max(longest, Math.ceil(txt.length / lines), 2);
+    var k = S.settings.font === 'dys' ? 1.5 : 1.72;
+    var fs = Math.min(hh * cap, (d * k) / per, (hh * 0.8) / lines);
+    return fs.toFixed(2);
+  }
+  function imgHTML(img, size) {
+    if (isImgData(img)) return '<img src="' + img + '" alt="" style="width:' + size.toFixed(2) + 'em;height:' + size.toFixed(2) + 'em">';
+    return '<span class="emo" style="font-size:' + (size * 0.84).toFixed(2) + 'em">' + esc(img) + '</span>';
+  }
+  function smallImg(img) {
+    if (!img) return '';
+    if (isImgData(img)) return '<img src="' + img + '" alt="">';
+    return '<span class="ce">' + esc(img) + '</span>';
+  }
+  function formFor(card, s, side) {
+    var m = S.settings.display;
+    if (m === 'split' || m === 'splitr') {
+      if (!side) return 'both';
+      var imgSide = m === 'split' ? 'center' : 'mine';
+      return side === imgSide ? 'img' : 'word';
+    }
+    if (m === 'img') return 'img';
+    if (m === 'word') return 'word';
+    if (m === 'both') return 'both';
+    if (m === 'mix') return card.mix[s.id] ? 'img' : 'word';
+    if (m === 'trad') return (s.tr && card.mix[s.id]) ? 'tr' : 'word';
+    return 'both';
+  }
+  function symInner(s, form, d, lang, wd) {
+    wd = wd || d;
+    if ((form === 'img' || form === 'both') && !s.img) form = 'word';
+    var txt = form === 'tr' ? clean(s.tr, 'fr') : clean(s.w, lang);
+    if (form === 'tr' && !txt) { form = 'word'; txt = clean(s.w, lang); }
+    if ((form === 'word' || form === 'both') && !txt) {
+      if (s.img) form = 'img'; else txt = '?';
+    }
+    if (form === 'img') return imgHTML(s.img, d * 0.86);
+    if (form === 'both') {
+      return imgHTML(s.img, d * 0.56) + '<span class="wd" style="font-size:' + fitFont(txt, wd * 1.02, 0.2, d) + 'em;margin-top:' + (d * 0.02).toFixed(2) + 'em">' + esc(txt) + '</span>';
+    }
+    return '<span class="wd' + (form === 'tr' ? ' tr' : '') + '" style="font-size:' + fitFont(txt, wd, 0.3, d) + 'em">' + esc(txt) + '</span>';
+  }
+  function cardHTML(card, role, force, pack, side) {
+    force = force || {};
+    var st = S.settings;
+    var h = '<div class="dcard st-' + st.style + (st.shape === 'square' ? ' sq' : '') + (st.font === 'dys' ? ' f-dys' : '') + '" data-role="' + role + '" style="--bg:' + card.bg + ';--rim:' + card.rim + '">';
+    for (var i = 0; i < card.syms.length; i++) {
+      var s = card.syms[i], L = card.lay[i], LW = L.w || L.d;
+      var f = force[s.id] || formFor(card, s, side);
+      var ink = st.ink === 'multi' ? INKS[(card.n * 3 + i) % INKS.length] : '#1d1d35';
+      h += '<button type="button" class="sym" data-sid="' + esc(s.id) + '" data-role="' + role + '" style="left:' + (L.x - LW / 2).toFixed(2) + 'em;top:' + (L.y - L.d / 2).toFixed(2) + 'em;width:' + LW.toFixed(2) + 'em;height:' + L.d.toFixed(2) + 'em;color:' + ink + '">' +
+        '<span class="in" style="transform:rotate(' + L.rot + 'deg)">' + symInner(s, f, L.d, pack.lang, LW) + '</span></button>';
+    }
+    return h + '</div>';
+  }
+  function backHTML(pack) {
+    var bk = pic(S.settings.shape === 'square' ? 'back-square' : 'back-round', '');
+    if (bk) return '<div class="dcard dback-img" style="--bg:transparent;--rim:transparent"><img src="' + bk + '" alt=""></div>';
+    return '<div class="dcard dback' + (S.settings.shape === 'square' ? ' sq' : '') + '" style="--bg:' + pack.color + ';--rim:#1d1d35"><div class="bk"><div class="bklogo">DUO<br>POP!</div><div class="bksub">' + esc(pack.title) + '</div></div></div>';
+  }
+  /* En modes « Image ↔ Mot » et « Français ↔ Langue », le symbole commun
+     apparaît sous deux formes différentes sur les deux cartes. */
+  function forceInto(s, fBase, fOther) {
+    var m = S.settings.display, A, B;
+    if (!s) return;
+    if (m === 'mix') { if (!s.img || !s.w) return; A = 'img'; B = 'word'; }
+    else if (m === 'trad') { if (!s.tr) return; A = 'tr'; B = 'word'; }
+    else return;
+    if (fBase[s.id]) { fOther[s.id] = fBase[s.id] === A ? B : A; return; }
+    if (Math.random() < 0.5) { fBase[s.id] = A; fOther[s.id] = B; }
+    else { fBase[s.id] = B; fOther[s.id] = A; }
+  }
+  function pairForce(a, b) {
+    var fa = {}, fb = {};
+    forceInto(common(a, b), fa, fb);
+    return [fa, fb];
+  }
+  function markHit(sid, scopeIds) {
+    for (var i = 0; i < scopeIds.length; i++) {
+      var box = $(scopeIds[i]); if (!box) continue;
+      var els = box.querySelectorAll('.sym');
+      for (var j = 0; j < els.length; j++) if (els[j].getAttribute('data-sid') === sid) els[j].className += ' hit';
+    }
+  }
+  function shake(el) {
+    if (!el) return;
+    el.className = el.className.replace(/\s?miss/g, '');
+    void el.offsetWidth;
+    el.className += ' miss';
+  }
+
+  /* ---------------- UI générique ---------------- */
+  var toastT = null;
+  function toast(msg, bad) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'on' + (bad ? ' bad' : '');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.className = bad ? 'bad' : ''; }, 2800);
+  }
+  function showModal(html, cls, noClose) {
+    $('modal-root').innerHTML = '<div class="mo"' + (noClose ? '' : ' data-a="mbg"') + '><div class="mbox ' + (cls || '') + '" role="dialog">' +
+      (noClose ? '' : '<button class="mx" data-a="mclose" aria-label="Fermer">✕</button>') + html + '</div></div>';
+  }
+  function closeModal() { $('modal-root').innerHTML = ''; pendingYes = null; }
+  function confirmBox(msg, yesLabel, onYes) {
+    showModal('<h3>Tu es sûr·e ?</h3><p>' + msg + '</p><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-a="mclose">Annuler</button><button class="btn danger" data-a="yes">' + yesLabel + '</button></div>');
+    pendingYes = onYes;
+  }
+  function confetti() {
+    var cols = ['#FFD23F', '#FF5C8A', '#2EC4B6', '#3A86FF', '#FF8C42', '#8E6CFF'];
+    for (var i = 0; i < 70; i++) {
+      var c = document.createElement('div');
+      c.className = 'cf';
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.background = cols[i % cols.length];
+      c.style.animationDuration = rnd(1.8, 3.4).toFixed(2) + 's';
+      c.style.animationDelay = rnd(0, 0.6).toFixed(2) + 's';
+      document.body.appendChild(c);
+      (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4300); })(c);
+    }
+  }
+  function updHeader() {
+    var a = $('bSfx'), b = $('bVoice');
+    a.textContent = S.settings.sfx ? '🔔' : '🔕';
+    a.className = 'tb' + (S.settings.sfx ? '' : ' off');
+    b.textContent = S.settings.voice ? '🗣️' : '🤐';
+    b.className = 'tb' + (S.settings.voice ? '' : ' off');
+  }
+  function download(name, obj) {
+    try {
+      var blob = new Blob([JSON.stringify(obj)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+    } catch (e) { toast('Export impossible sur ce navigateur.', true); }
+  }
+
+  /* ---------------- rendu des vues ---------------- */
+  function render() {
+    document.body.className = view.name === 'game' ? 'ingame' : '';
+    var v = $('view');
+    if (view.name === 'home') v.innerHTML = homeHTML();
+    else if (view.name === 'pack') v.innerHTML = packHTML();
+    else if (view.name === 'editor') { v.innerHTML = editorHTML(); updStat(); }
+    updHeader();
+  }
+
+  function langSeg() {
+    return '<div class="seg">' + TARGETS.map(function (l) {
+      return '<button class="' + (S.lang === l ? 'on' : '') + '" style="--c:' + LANGS[l].color + '" data-a="lang" data-v="' + l + '">' + LANGS[l].short + ' · ' + LANGS[l].name + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function homeHTML() {
+    HOMEPACK = getPack('off:6e:animals');
+    var saveK = S.settings.maxK; S.settings.maxK = 6;
+    var d = buildDeck(HOMEPACK);
+    S.settings.maxK = saveK;
+    var f = pairForce(d.cards[0], d.cards[1]);
+    var h = '<section class="hero"><div class="hero-txt">' +
+      '<h1>Trouve le symbole commun… <span class="hl">et dis-le !</span></h1>' +
+      '<p>Deux cartes, <b>toujours un seul</b> symbole en commun. Le premier qui le trouve… et le prononce dans la langue étudiée gagne la carte. Packs de la 6e à la 3e, cartes 100 % personnalisables, à jouer sur écran ou à imprimer.</p>' +
+      '<div class="langpick"><span>Je joue en :</span>' + langSeg() + '</div></div>' +
+      '<div class="hero-cards">' + cardHTML(d.cards[0], 'deco', f[0], HOMEPACK, 'mine') + cardHTML(d.cards[1], 'deco', f[1], HOMEPACK, 'center') + '</div></section>';
+
+    h += '<h2 class="sec">📦 Packs par niveau <small>— vocabulaire en ' + LANGS[S.lang].name + ', traduction française incluse</small></h2><div class="levels">';
+    D.levels.forEach(function (lv) {
+      var ths = themesOf(lv.id), total = 0;
+      h += '<div class="lvl" style="--c:' + lv.color + '"><div class="lvl-h"><b>' + lv.name + '</b><span>' + lv.sub + '</span></div><div class="lvl-b">';
+      ths.forEach(function (t) {
+        total += t.items.length;
+        h += '<button class="ptile" style="--c:' + lv.color + '" data-a="pack" data-id="off:' + lv.id + ':' + t.id + '"><span class="pi">' + iconHTML(pic('icon-' + t.id, t.icon)) + '</span><span><b>' + esc(t.fr) + '</b><small>' + esc(t.names[S.lang]) + ' · ' + t.items.length + ' mots</small></span></button>';
+      });
+      h += '<button class="ptile mega" style="--c:' + lv.color + '" data-a="pack" data-id="off:' + lv.id + ':all"><span class="pi">' + iconHTML(pic('icon-all', '🌟')) + '</span><span><b>Pack complet ' + lv.name + '</b><small>' + total + ' mots · jusqu\'à 57 cartes</small></span></button>';
+      h += '</div></div>';
+    });
+    h += '</div>';
+
+    h += '<h2 class="sec">✏️ Mes jeux personnalisés <small>— tes mots, tes images, toutes les langues</small></h2><div class="mydecks">';
+    h += '<button class="ptile ghost" data-a="newdeck"><span class="pi" style="--c:#fff">' + iconHTML(pic('icon-create', '＋')) + '</span><span><b>Créer un jeu</b><small>Mots, emojis ou tes propres images</small></span></button>';
+    h += '<label class="ptile ghost"><span class="pi" style="--c:#fff">' + iconHTML(pic('icon-import', '📥')) + '</span><span><b>Importer un jeu</b><small>Fichier .json partagé par un·e collègue</small></span><input type="file" id="importfile" accept=".json,application/json" class="vh-input"></label>';
+    S.decks.forEach(function (dk) {
+      var n = dk.items.filter(function (it) { return (it.w && String(it.w).replace(/\s/g, '')) || it.img; }).length;
+      var lang = LANGS[dk.lang] ? dk.lang : 'xx';
+      h += '<button class="ptile" style="--c:' + (dk.color || '#8E6CFF') + '" data-a="pack" data-id="my:' + dk.id + '"><span class="pi">' + (isImgData(dk.icon) ? '<img src="' + dk.icon + '" alt="">' : esc(dk.icon || '🎴')) + '</span><span><b>' + esc(dk.name || 'Mon jeu') + '</b><small>' + n + ' symboles · ' + LANGS[lang].name + '</small></span></button>';
+    });
+    h += '</div>';
+    if (S.decks.length) h += '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sm" data-a="exportall">⬇ Sauvegarder tous mes jeux (.json)</button></div>';
+    h += '<footer>DUO POP! · by BROT2YOU · gratuit, sans compte, sans pub<br>Tes jeux sont enregistrés sur cet appareil : pense à les exporter pour les partager.</footer>';
+    return h;
+  }
+
+  function buildPreview() {
+    var d = buildDeck(view.pack);
+    view.prev = d ? { d: d, a: d.cards[0], b: d.cards[1], f: pairForce(d.cards[0], d.cards[1]) } : null;
+  }
+  function scoreKey(pack, v) {
+    var o = effOrder(pack.items.length, S.settings.maxK);
+    return pack.id + '|' + pack.lang + '|' + v + '|k' + (o ? o.k : 0);
+  }
+  function seg(label, key, opts) {
+    return '<div class="og"><div class="ol">' + label + '</div><div class="seg">' + opts.map(function (o) {
+      return '<button class="' + (String(S.settings[key]) === String(o[0]) ? 'on' : '') + '" data-a="opt" data-k="' + key + '" data-v="' + o[0] + '"' + (o[2] ? ' disabled' : '') + '>' + o[1] + '</button>';
+    }).join('') + '</div></div>';
+  }
+
+  function packHTML() {
+    var p = view.pack, n = p.items.length, pv = view.prev;
+    var can = !!pv;
+    var h = '<div style="--c:' + p.color + '"><div class="packbar"><button class="btn sm" data-a="home">← Accueil</button>' +
+      '<div class="ph"><span class="pico">' + (isImgData(p.icon) ? '<img src="' + p.icon + '" alt="">' : esc(p.icon)) + '</span><div><h2>' + esc(p.title) + '</h2><p>' +
+      (p.official ? p.level.name + ' · ' : '') + esc(p.sub) + ' · ' + n + ' symboles</p></div></div>' +
+      (p.official ? '<div class="langpick" style="margin:0">' + langSeg() + '</div>' : '') + '</div>';
+
+    h += '<div class="pgrid2"><div>';
+    /* --- jouer --- */
+    var b60 = S.scores[scoreKey(p, '60')], bdk = S.scores[scoreKey(p, 'deck')];
+    h += '<div class="panel"><h3>🎮 Jouer</h3>';
+    if (!can) h += '<div class="warnbox">Il faut au moins <b>7 symboles</b> pour fabriquer un jeu (ici : ' + n + '). ' + (p.official ? '' : 'Ajoute des mots ou des images dans l\'atelier !') + '</div><br>';
+    h += '<div class="modes">' +
+      '<div class="mode m-solo"><div class="mt">⚡ Chrono solo</div><p>Ta carte contre la pioche : trouve le symbole commun le plus vite possible.</p>' +
+      '<div class="row wrap"><button class="btn" data-a="solo" data-v="60"' + (can ? '' : ' disabled') + '>⏱ 60 secondes</button><button class="btn" data-a="solo" data-v="deck"' + (can ? '' : ' disabled') + '>🂠 Tout le paquet</button></div>' +
+      ((b60 || bdk) ? '<div class="best">🏅 Records : ' + (b60 ? b60 + ' symboles en 60 s' : '—') + ' · ' + (bdk ? 'paquet en ' + fmtTime(bdk) : '—') + '</div>' : '') + '</div>' +
+      '<button class="mode m-duel" data-a="duel"' + (can ? '' : ' disabled') + '><div class="mt">⚔️ Duel</div><p>2 joueurs sur le même écran ou la même tablette, côte à côte ou face à face.</p></button>' +
+      '<button class="mode m-class" data-a="classe"' + (can ? '' : ' disabled') + '><div class="mt">🏫 Mode classe (TBI)</div><p>2 à 4 équipes, on dit le mot à voix haute, le prof révèle et donne le point.</p></button>' +
+      '</div>';
+    h += '<h3>🖨️ Imprimer</h3><div class="row wrap">' +
+      '<button class="btn" data-a="print" data-v="0"' + (can ? '' : ' disabled') + '>🎴 Les cartes</button>' +
+      '<button class="btn" data-a="print" data-v="1"' + (can ? '' : ' disabled') + '>🎴 Cartes + dos</button>' +
+      '<button class="btn" data-a="printvocab"' + (n ? '' : ' disabled') + '>📄 Fiche vocabulaire</button></div>' +
+      '<p class="tip">6 cartes de 8,6 cm par page A4 — imprime en couleur, puis découpe.' + ((S.settings.display === 'split' || S.settings.display === 'splitr') ? ' Sur papier, les cartes passent de la pioche aux joueurs : elles s\'impriment donc avec image + mot.' : '') + '</p>';
+    h += '<h3 style="margin-top:20px">✏️ Personnaliser</h3><div class="row wrap">' +
+      (p.official ? '<button class="btn primary" data-a="dup">✏️ Copier ce pack pour le modifier</button>' : '<button class="btn primary" data-a="edit">✏️ Modifier mes cartes</button>') + '</div>';
+    h += '</div>';
+
+    /* --- options --- */
+    var dispOpts = [['split', '🎯 Pioche en images · ma carte en mots'], ['splitr', '🔁 Pioche en mots · ma carte en images'], ['img', '🖼 Images'], ['word', '🔤 Mots'], ['both', '🖼+🔤 Les deux'], ['mix', '🔀 Image ↔ Mot'], ['trad', '🇫🇷 Français ↔ Mot']];
+    var kOpts = ORDERS.map(function (o) { return [o.k, o.k + ' <small>(' + o.n + ' cartes)</small>', n < o.n]; });
+    h += '<div class="panel"><h3>🎨 Personnaliser les cartes</h3>' +
+      seg('Affichage des symboles', 'display', dispOpts) +
+      seg('Forme des cartes', 'shape', [['round', '⚪ Rondes'], ['square', '⬜ Carrées (+ de place, découpe facile)']]) +
+      seg('Symboles par carte', 'maxK', kOpts) +
+      seg('Rotation des symboles', 'rotation', [['none', 'Aucune'], ['light', 'Légère'], ['full', 'Folle 🌀']]) +
+      seg('Taille des symboles', 'sizes', [['same', 'Égales'], ['vary', 'Variées']]) +
+      seg('Style des cartes', 'style', [['classic', 'Classique'], ['pop', 'Pop'], ['pastel', 'Pastel'], ['rainbow', 'Arc-en-ciel']]) +
+      seg('Couleur des mots', 'ink', [['dark', 'Encre'], ['multi', 'Multicolore']]) +
+      seg('Articles (le / el / der / il…)', 'articles', [['true', 'Avec'], ['false', 'Sans']]) +
+      seg('Police', 'font', [['round', 'Ronde'], ['dys', 'Lisible DYS (Lexend)']]) +
+      '</div>';
+    h += '</div><div>';
+
+    /* --- aperçu --- */
+    h += '<div class="panel"><h3>👀 Aperçu</h3>';
+    if (pv) {
+      h += '<div class="prev">' + cardHTML(pv.a, 'prev', pv.f[0], p, 'mine') + cardHTML(pv.b, 'prev', pv.f[1], p, 'center') + '</div>' +
+        '<div class="previnfo"><span>' + pv.d.cards.length + ' cartes · ' + pv.d.order.k + ' symboles par carte' +
+        (pv.d.order.k < S.settings.maxK ? ' <small>(pack trop petit pour plus)</small>' : '') + '</span>' +
+        '<button class="btn sm" data-a="reshuffle">↻ Autres cartes</button></div>' +
+        '<p class="tip">Touche un symbole pour l\'entendre. Chaque paire de cartes a exactement un symbole commun.</p>';
+    } else {
+      h += '<div class="warnbox">Pas encore assez de symboles pour un aperçu.</div>';
+    }
+    h += '</div>';
+    /* --- vocabulaire --- */
+    h += '<div class="panel"><h3>📚 Vocabulaire du pack (' + n + ')</h3><div class="chips">' +
+      p.items.map(function (it) {
+        return '<button class="chip" data-a="sayw" data-w="' + esc(it.w) + '" data-l="' + p.lang + '">' + smallImg(it.img) + esc(it.w || '—') + (it.tr ? ' <small>' + esc(it.tr) + '</small>' : '') + '</button>';
+      }).join('') + '</div></div>';
+    h += '</div></div></div>';
+    return h;
+  }
+
+  function openPack(id) {
+    stopGame();
+    var p = getPack(id);
+    if (!p) { toast('Pack introuvable.', true); view = { name: 'home' }; render(); return; }
+    view = { name: 'pack', pack: p };
+    buildPreview();
+    render();
+    window.scrollTo(0, 0);
+  }
+  function rerenderKeep() {
+    var y = scrollYPos();
+    render();
+    window.scrollTo(0, y);
+  }
+
+  /* ---------------- aide ---------------- */
+  function showHelp() {
+    showModal('<h3>❓ Comment jouer à DUO POP!</h3>' +
+      '<p><b>Le principe :</b> deux cartes prises au hasard ont <b>toujours un — et un seul — symbole en commun</b>. Il faut le repérer le plus vite possible… et <b>le dire dans la langue étudiée</b>. C\'est la géométrie qui le garantit (plan projectif) : 3, 4, 6 ou 8 symboles par carte donnent 7, 13, 31 ou 57 cartes.</p>' +
+      '<div class="help-grid">' +
+      '<div><b>⚡ Chrono solo</b>Ta carte contre la pioche. Erreur = 2 secondes de pénalité. À la fin, tous les mots trouvés sont listés et peuvent être réécoutés.</div>' +
+      '<div><b>⚔️ Duel</b>Chaque joueur touche le symbole commun entre SA carte et la carte du centre. Le gagnant prend la carte. Erreur = gel 1,5 s. Mode « face à face » pour une tablette posée à plat.</div>' +
+      '<div><b>🏫 Mode classe</b>Projeté au TBI : les élèves cherchent et doivent dire le mot. Tu révèles (touche R), tu donnes le point (touches 1 à 4), carte suivante (Espace).</div>' +
+      '<div><b>🖨️ En îlots</b>Imprime les cartes. « La tour » : une pioche au centre, celui qui dit le mot en premier prend la carte. « Le puits » : on distribue tout, il faut se débarrasser de ses cartes sur la pile centrale.</div>' +
+      '</div>' +
+      '<h4>💡 Pistes pédagogiques</h4><ul>' +
+      '<li><b>Pioche en images · ma carte en mots</b> (par défaut) : l\'élève voit l\'image au centre et doit retrouver le mot écrit sur sa carte → lecture et accès au sens. La version inversée fait passer du mot à l\'image.</li>' +
+      '<li><b>Image ↔ Mot</b> : le symbole commun apparaît en image sur une carte et en mot sur l\'autre → associer forme écrite et sens.</li>' +
+      '<li><b>Français ↔ Mot</b> : le symbole commun est en français sur une carte, en langue étrangère sur l\'autre → mémoriser la traduction.</li>' +
+      '<li><b>Mots seuls</b> : lecture rapide, idéal en fin de séquence. La voix lit chaque mot trouvé (bouton 🗣️).</li>' +
+      '<li><b>Tes propres cartes</b> : copie un pack ou crée le tien (mots, emojis, photos de classe, dessins d\'élèves…) dans n\'importe quelle langue, puis exporte-le pour tes collègues.</li></ul>' +
+      '<h4>🔒 Tes données</h4><p>Tout reste sur cet appareil (aucun compte, aucun serveur). Les jeux personnalisés s\'exportent en fichier .json.</p>', 'wide');
+  }
+
+  /* ---------------- jeux : commun ---------------- */
+  function stopGame() {
+    if (G) { clearInterval(G.timer); clearInterval(G.rt); G.dead = true; }
+    G = null;
+    var cd = $('cdown'); if (cd && cd.parentNode) cd.parentNode.removeChild(cd);
+  }
+  function countdown(cb) {
+    var el = document.createElement('div');
+    el.className = 'cd'; el.id = 'cdown';
+    document.body.appendChild(el);
+    var seq = ['3', '2', '1', 'GO!'], i = 0, g = G;
+    function step() {
+      if (!G || G !== g) { if (el.parentNode) el.parentNode.removeChild(el); return; }
+      if (i >= seq.length) { if (el.parentNode) el.parentNode.removeChild(el); cb(); return; }
+      el.innerHTML = '<span>' + seq[i] + '</span>';
+      sfx(i === 3 ? 'go' : 'tick');
+      i++;
+      setTimeout(step, i === 4 ? 500 : 650);
+    }
+    step();
+  }
+  function wordChips(list, lang) {
+    return '<div class="chips">' + list.map(function (it) {
+      return '<button class="chip" data-a="sayw" data-w="' + esc(it.w) + '" data-l="' + lang + '">' + smallImg(it.img) + esc(it.w || '—') + (it.tr ? ' <small>' + esc(it.tr) + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function needDeck() {
+    var d = buildDeck(view.pack);
+    if (!d) { toast('Il faut au moins 7 symboles pour jouer.', true); return null; }
+    return d;
+  }
+
+  /* ---------------- jeu : chrono solo ---------------- */
+  function startSolo(v) {
+    var pack = view.pack;
+    var d = needDeck(); if (!d) return;
+    stopGame(); closeModal();
+    G = { type: 'solo', pack: pack, v: v, all: d.cards.slice(), deck: d.cards, score: 0, combo: 0, maxCombo: 0, pen: 0, errors: 0, found: [], foundIds: {}, lock: true, t0: 0, timer: null };
+    G.mine = G.deck.pop(); G.pile = G.deck.pop();
+    lastStart = function () { startSolo(v); };
+    view = { name: 'game', pack: pack };
+    render();
+    $('view').innerHTML = '<div class="game g-solo">' +
+      '<div class="hud"><button class="btn sm" data-a="quit">✕ Quitter</button><span class="sp"></span>' +
+      '<div class="pill" id="hTp">⏱ <b id="hT">' + (v === '60' ? '60' : '0:00') + '</b></div>' +
+      '<div class="pill">⭐ <b id="hS">0</b></div>' +
+      '<div class="pill combo" id="hC">série ×0</div>' +
+      (v === 'deck' ? '<div class="pill">🂠 <b id="hL"></b></div>' : '') +
+      '<span class="sp"></span></div>' +
+      '<div class="arena"><div class="zone"><div class="zl">Ta carte</div><div id="cA"></div></div>' +
+      '<div class="zone"><div class="zl">La pioche</div><div id="cB"></div></div></div>' +
+      '<div class="gtip">Touche le symbole commun aux deux cartes — et dis-le à voix haute !</div></div>';
+    drawSolo();
+    countdown(function () { G.lock = false; G.t0 = Date.now(); G.timer = setInterval(tickSolo, 100); tickSolo(); });
+  }
+  function drawSolo() {
+    var f = pairForce(G.mine, G.pile);
+    $('cA').innerHTML = cardHTML(G.mine, 'a', f[0], G.pack, 'mine');
+    $('cB').innerHTML = cardHTML(G.pile, 'b', f[1], G.pack, 'center');
+    if ($('hL')) $('hL').textContent = G.deck.length + 1;
+  }
+  function soloElapsed() { return (Date.now() - G.t0) / 1000 + G.pen; }
+  function tickSolo() {
+    if (!G || G.type !== 'solo' || G.ended) return;
+    var el = soloElapsed();
+    if (G.v === '60') {
+      var rem = Math.max(0, 60 - el);
+      $('hT').textContent = Math.ceil(rem);
+      $('hTp').className = 'pill' + (rem <= 10 ? ' warn' : '');
+      if (rem <= 0) endSolo();
+    } else {
+      $('hT').textContent = fmtTime(el);
+    }
+  }
+  function soloHit(sid, el) {
+    if (!G || G.lock || G.ended) return;
+    var c = common(G.mine, G.pile);
+    if (c && c.id === sid) {
+      G.lock = true;
+      markHit(sid, ['cA', 'cB']);
+      G.score++; G.combo++;
+      if (G.combo > G.maxCombo) G.maxCombo = G.combo;
+      if (!G.foundIds[c.id]) { G.foundIds[c.id] = 1; G.found.push(c); }
+      sfx('ok'); speak(c.w, G.pack.lang);
+      $('hS').textContent = G.score;
+      $('hC').textContent = 'série ×' + G.combo;
+      var g = G;
+      setTimeout(function () {
+        if (G !== g || G.ended) return;
+        G.mine = G.pile;
+        if (!G.deck.length) {
+          if (G.v === '60') G.deck = shuffle(G.all.filter(function (x) { return x !== G.mine; }));
+          else { endSolo(); return; }
+        }
+        G.pile = G.deck.pop();
+        G.lock = false;
+        drawSolo();
+      }, 480);
+    } else {
+      G.combo = 0; G.pen += 2; G.errors++;
+      sfx('bad'); shake(el);
+      $('hC').textContent = 'série ×0';
+      var tp = $('hTp'); tp.className = 'pill flash';
+      setTimeout(function () { if ($('hTp')) tickSolo(); }, 350);
+    }
+  }
+  function endSolo() {
+    if (!G || G.ended) return;
+    G.ended = true; G.lock = true;
+    clearInterval(G.timer);
+    var key = scoreKey(G.pack, G.v), best = S.scores[key], rec = false, h;
+    if (G.v === '60') {
+      if (!best || G.score > best) { S.scores[key] = G.score; rec = G.score > 0; }
+      h = '<div class="res"><div class="lbl">Temps écoulé !</div><div class="big">⭐ ' + G.score + '</div><div class="lbl">symbole' + (G.score > 1 ? 's' : '') + ' trouvé' + (G.score > 1 ? 's' : '') + ' en 60 secondes</div>';
+    } else {
+      var t = Math.round(soloElapsed());
+      if (!best || t < best) { S.scores[key] = t; rec = true; }
+      h = '<div class="res"><div class="lbl">Paquet terminé !</div><div class="big">⏱ ' + fmtTime(t) + '</div><div class="lbl">pour ' + G.score + ' paires (pénalités comprises)</div>';
+    }
+    save();
+    if (rec) { h += '<div class="badge">🏅 Nouveau record !</div>'; confetti(); sfx('win'); }
+    else h += '<div class="lbl" style="margin-top:6px">Record : ' + (G.v === '60' ? S.scores[key] + ' symboles' : fmtTime(S.scores[key])) + '</div>';
+    h += '<div class="stats"><div>🔥 Meilleure série ×' + G.maxCombo + '</div><div>❌ Erreurs : ' + G.errors + '</div></div>';
+    if (G.found.length) h += '<h4>🗣️ Mots trouvés — touche pour réécouter</h4>' + wordChips(G.found, G.pack.lang);
+    h += '<div class="row wrap"><button class="btn primary" data-a="again">↻ Rejouer</button><button class="btn" data-a="backpack">← Retour au pack</button></div></div>';
+    showModal(h, 'wide', true);
+  }
+
+  /* ---------------- jeu : duel ---------------- */
+  function startDuel() {
+    var pack = view.pack;
+    var d = needDeck(); if (!d) return;
+    stopGame(); closeModal();
+    G = { type: 'duel', pack: pack, deck: d.cards, lock: true, p: [{ score: 0, frozen: false }, { score: 0, frozen: false }] };
+    G.center = G.deck.pop(); G.p[0].card = G.deck.pop(); G.p[1].card = G.deck.pop();
+    lastStart = function () { startDuel(); };
+    view = { name: 'game', pack: pack };
+    render();
+    $('view').innerHTML = '<div class="game g-duel' + (S.settings.facing ? ' facing' : '') + '" id="gd">' +
+      '<div class="hud"><button class="btn sm" data-a="quit">✕ Quitter</button><span class="sp"></span>' +
+      '<div class="pill">🂠 <b id="hL"></b></div><span class="sp"></span>' +
+      '<button class="btn sm" data-a="facing">⇅ ' + (S.settings.facing ? 'Côte à côte' : 'Face à face') + '</button></div>' +
+      '<div class="arena">' +
+      '<div class="zone pz0" id="z0"><div class="zl"><span class="dot" style="background:#FF5C8A"></span>Joueur 1 · <b id="s0">0</b></div><div id="c0"></div><div class="frz">Oups ! ⏳</div></div>' +
+      '<div class="zone zc"><div class="zl">Carte du centre</div><div id="cc"></div></div>' +
+      '<div class="zone pz1" id="z1"><div class="zl"><span class="dot" style="background:#3A86FF"></span>Joueur 2 · <b id="s1">0</b></div><div id="c1"></div><div class="frz">Oups ! ⏳</div></div>' +
+      '</div><div class="gtip">Chaque joueur cherche le symbole commun entre <b>sa</b> carte et la carte du centre.</div></div>';
+    drawDuel();
+    countdown(function () { G.lock = false; });
+  }
+  function drawDuel() {
+    var fc = {}, f0 = {}, f1 = {};
+    forceInto(common(G.p[0].card, G.center), fc, f0);
+    forceInto(common(G.p[1].card, G.center), fc, f1);
+    $('c0').innerHTML = cardHTML(G.p[0].card, 'p0', f0, G.pack, 'mine');
+    $('cc').innerHTML = cardHTML(G.center, 'c', fc, G.pack, 'center');
+    $('c1').innerHTML = cardHTML(G.p[1].card, 'p1', f1, G.pack, 'mine');
+    $('hL').textContent = G.deck.length + 1;
+  }
+  function duelHit(role, sid, el) {
+    if (!G || G.lock || G.ended) return;
+    if (role !== 'p0' && role !== 'p1') return;
+    var i = role === 'p0' ? 0 : 1, P = G.p[i];
+    if (P.frozen) return;
+    var s = common(P.card, G.center);
+    if (s && s.id === sid) {
+      G.lock = true;
+      markHit(sid, ['c' + i, 'cc']);
+      P.score++;
+      $('s' + i).textContent = P.score;
+      $('z' + i).className = 'zone pz' + i + ' win';
+      sfx('ok'); speak(s.w, G.pack.lang);
+      var g = G;
+      setTimeout(function () {
+        if (G !== g || G.ended) return;
+        $('z' + i).className = 'zone pz' + i;
+        P.card = G.center;
+        if (!G.deck.length) { endDuel(); return; }
+        G.center = G.deck.pop();
+        G.lock = false;
+        drawDuel();
+      }, 560);
+    } else {
+      P.frozen = true;
+      sfx('bad'); shake(el);
+      var z = $('z' + i); z.className = 'zone pz' + i + ' frozen';
+      setTimeout(function () { P.frozen = false; if ($('z' + i)) $('z' + i).className = 'zone pz' + i; }, 1500);
+    }
+  }
+  function endDuel() {
+    G.ended = true; G.lock = true;
+    var a = G.p[0].score, b = G.p[1].score;
+    var title = a === b ? '🤝 Égalité !' : ('🏆 Joueur ' + (a > b ? 1 : 2) + ' gagne !');
+    confetti(); sfx('win');
+    showModal('<div class="res"><div class="big">' + title + '</div><div class="stats"><div>🩷 Joueur 1 : ' + a + ' carte' + (a > 1 ? 's' : '') + '</div><div>💙 Joueur 2 : ' + b + ' carte' + (b > 1 ? 's' : '') + '</div></div>' +
+      '<div class="row wrap"><button class="btn primary" data-a="again">↻ Revanche</button><button class="btn" data-a="backpack">← Retour au pack</button></div></div>', '', true);
+  }
+
+  /* ---------------- jeu : mode classe ---------------- */
+  function readTeamNames() {
+    var out = [];
+    for (var i = 0; i < (view.tn || 2); i++) {
+      var el = $('tn' + i);
+      var v = el ? String(el.value).replace(/^\s+|\s+$/g, '') : '';
+      out.push(v || (S.teams && S.teams[i]) || TEAMD[i]);
+    }
+    return out;
+  }
+  function classSetup(n) {
+    if (!view.pack || !buildDeck(view.pack)) { toast('Il faut au moins 7 symboles pour jouer.', true); return; }
+    var names = S.teams || [];
+    n = n || view.tn || (names.length >= 2 ? Math.min(4, names.length) : 2);
+    view.tn = n;
+    var h = '<h3>🏫 Mode classe</h3><p>Projette au tableau. Les élèves cherchent le symbole commun et doivent <b>dire le mot</b>. Tu révèles, puis tu donnes le point à l\'équipe qui l\'a dit en premier.</p>' +
+      '<div class="og"><div class="ol">Nombre d\'équipes</div><div class="seg">' + [2, 3, 4].map(function (k) {
+        return '<button class="' + (k === n ? 'on' : '') + '" data-a="tcount" data-v="' + k + '">' + k + ' équipes</button>';
+      }).join('') + '</div></div><div class="tnames">';
+    for (var i = 0; i < n; i++) {
+      h += '<div class="tn-row"><span class="tdot" style="background:' + TEAMC[i] + '"></span><input id="tn' + i + '" value="' + esc(names[i] || TEAMD[i]) + '" maxlength="24" aria-label="Nom de l\'équipe ' + (i + 1) + '"></div>';
+    }
+    h += '</div><div class="og"><div class="ol">Chrono par manche</div><div class="seg">' + [[0, 'Sans chrono'], [15, '15 s'], [30, '30 s']].map(function (o) {
+      return '<button class="' + (S.settings.timer === o[0] ? 'on' : '') + '" data-a="ttimer" data-v="' + o[0] + '">' + o[1] + '</button>';
+    }).join('') + '</div></div>' +
+      '<p class="tip">Raccourcis clavier : <kbd>R</kbd> révéler · <kbd>1</kbd>–<kbd>4</kbd> point à l\'équipe · <kbd>Espace</kbd> carte suivante.</p>' +
+      '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-a="tgo">C\'est parti ! ▶</button></div>';
+    showModal(h);
+  }
+  function startClass(names) {
+    var pack = view.pack;
+    var d = needDeck(); if (!d) return;
+    stopGame(); closeModal();
+    G = { type: 'class', pack: pack, cards: d.cards, idx: 1, revealed: false, busy: false, rt: null, tleft: 0,
+      teams: names.map(function (nm, i) { return { name: nm, color: TEAMC[i], score: 0 }; }) };
+    G.a = G.cards[0]; G.b = G.cards[1];
+    lastStart = function () { startClass(names); };
+    view = { name: 'game', pack: pack };
+    render();
+    var tb = G.teams.map(function (t, i) {
+      return '<button class="team" style="--tc:' + t.color + '" data-a="team" data-i="' + i + '" id="tb' + i + '"><span>' + esc(t.name) + ' <span class="tp">+1</span></span><b class="ts" id="ts' + i + '">0</b></button>';
+    }).join('');
+    $('view').innerHTML = '<div class="game g-class">' +
+      '<div class="hud"><button class="btn sm" data-a="quit">✕ Quitter</button><span class="sp"></span>' +
+      '<div class="pill">Manche <b id="hR">1</b>/' + (G.cards.length - 1) + '</div>' +
+      '<div class="pill" id="hTp" style="display:none">⏱ <b id="hT"></b></div><span class="sp"></span>' +
+      '<button class="btn sm" data-a="reveal">👁 Révéler <kbd>R</kbd></button>' +
+      '<button class="btn sm primary" data-a="next">Suivante ⏭ <kbd>Espace</kbd></button></div>' +
+      '<div class="arena"><div id="cA"></div><div id="cB"></div></div>' +
+      '<div class="revealbar"><div class="rv-wait" id="rvw">Qui trouve le symbole commun… et le dit à voix haute ? 🗣️</div><div class="rv" id="rv"></div></div>' +
+      '<div class="teams">' + tb + '</div></div>';
+    drawClass();
+  }
+  function drawClass() {
+    var f = pairForce(G.a, G.b);
+    $('cA').innerHTML = cardHTML(G.a, 'a', f[0], G.pack, 'mine');
+    $('cB').innerHTML = cardHTML(G.b, 'b', f[1], G.pack, 'center');
+    $('hR').textContent = G.idx;
+    $('rv').className = 'rv'; $('rv').innerHTML = '';
+    $('rvw').style.display = '';
+    startRoundTimer();
+  }
+  function startRoundTimer() {
+    clearInterval(G.rt);
+    var tp = $('hTp');
+    if (!S.settings.timer) { tp.style.display = 'none'; return; }
+    G.tleft = S.settings.timer;
+    tp.style.display = ''; tp.className = 'pill';
+    $('hT').textContent = G.tleft;
+    var g = G;
+    G.rt = setInterval(function () {
+      if (G !== g || G.ended) { clearInterval(g.rt); return; }
+      G.tleft--;
+      $('hT').textContent = Math.max(0, G.tleft);
+      if (G.tleft <= 5) tp.className = 'pill warn';
+      if (G.tleft > 0 && G.tleft <= 3) sfx('tick');
+      if (G.tleft <= 0) { clearInterval(G.rt); if (!G.revealed) { sfx('bad'); classReveal(); } }
+    }, 1000);
+  }
+  function classReveal() {
+    if (!G || G.type !== 'class' || G.revealed || G.ended) return;
+    G.revealed = true;
+    clearInterval(G.rt);
+    $('hTp').className = 'pill';
+    var s = common(G.a, G.b);
+    markHit(s.id, ['cA', 'cB']);
+    var tr = s.tr && (G.pack.official || s.tr !== s.w) ? '<span class="rt"> · ' + esc(s.tr) + '</span>' : '';
+    $('rv').innerHTML = (s.img ? '<span class="re">' + (isImgData(s.img) ? '<img src="' + s.img + '" alt="">' : esc(s.img)) + '</span>' : '') +
+      '<span><span class="rw">' + esc(s.w) + '</span>' + tr + '</span>' +
+      '<button class="btn sm" data-a="sayw" data-w="' + esc(s.w) + '" data-l="' + G.pack.lang + '">🔊</button>';
+    $('rv').className = 'rv on';
+    $('rvw').style.display = 'none';
+    speak(s.w, G.pack.lang);
+  }
+  function classAward(i) {
+    if (!G || G.type !== 'class' || G.busy || G.ended || !G.teams[i]) return;
+    if (!G.revealed) classReveal();
+    G.teams[i].score++;
+    $('ts' + i).textContent = G.teams[i].score;
+    var b = $('tb' + i); b.className = 'team'; void b.offsetWidth; b.className = 'team bump';
+    sfx('point');
+    G.busy = true;
+    var g = G;
+    setTimeout(function () { if (G !== g) return; G.busy = false; classNext(); }, 850);
+  }
+  function classNext() {
+    if (!G || G.type !== 'class' || G.busy || G.ended) return;
+    G.idx++;
+    if (G.idx >= G.cards.length) { endClass(); return; }
+    G.a = G.b; G.b = G.cards[G.idx];
+    G.revealed = false;
+    drawClass();
+  }
+  function classHit(sid, el) {
+    if (!G || G.revealed || G.ended) return;
+    var s = common(G.a, G.b);
+    if (s && s.id === sid) { sfx('ok'); classReveal(); }
+    else { sfx('bad'); shake(el); }
+  }
+  function endClass() {
+    G.ended = true;
+    clearInterval(G.rt);
+    var ts = G.teams.slice().sort(function (a, b) { return b.score - a.score; });
+    var medals = ['🥇', '🥈', '🥉', '🎖️'];
+    var top = ts[0].score, ex = ts.filter(function (t) { return t.score === top; }).length > 1;
+    confetti(); sfx('win');
+    showModal('<div class="res"><div class="big">' + (ex ? '🤝 Ex æquo !' : '🏆 Bravo !') + '</div><div class="lbl">' + (ex ? 'Plusieurs équipes à égalité' : esc(ts[0].name) + ' remporte la partie') + '</div>' +
+      '<ul class="podium">' + ts.map(function (t, i) { return '<li style="--tc:' + t.color + '">' + medals[i] + ' ' + esc(t.name) + '<b>' + t.score + '</b></li>'; }).join('') + '</ul>' +
+      '<div class="row wrap"><button class="btn primary" data-a="again">↻ Nouvelle partie</button><button class="btn" data-a="backpack">← Retour au pack</button></div></div>', '', true);
+  }
+
+  /* ---------------- impression ---------------- */
+  function doPrint(backs) {
+    var pack = view.pack, d = needDeck(); if (!d) return;
+    var html = '', cards = d.cards, per = 6;
+    for (var i = 0; i < cards.length; i += per) {
+      var chunk = cards.slice(i, i + per);
+      html += '<div class="ppage"><div class="pgrid">' + chunk.map(function (c) { return '<div class="pcell">' + cardHTML(c, 'print', null, pack) + '</div>'; }).join('') + '</div></div>';
+      if (backs) html += '<div class="ppage"><div class="pgrid">' + chunk.map(function () { return '<div class="pcell">' + backHTML(pack) + '</div>'; }).join('') + '</div></div>';
+    }
+    $('print-area').innerHTML = html;
+    toast('🖨️ ' + cards.length + ' cartes · ' + Math.ceil(cards.length / per) * (backs ? 2 : 1) + ' pages A4' + (backs ? ' (recto-verso, bord long)' : ''));
+    setTimeout(function () { window.print(); }, 400);
+  }
+  function doPrintVocab() {
+    var p = view.pack;
+    var html = '<div class="vsheet"><div class="vh"><div class="vlogo">DUO<br>POP!</div><div><h1>' + esc(p.title) + '</h1><p>' +
+      LANGS[p.lang].name + ' · ' + p.items.length + ' mots' + (p.official ? ' · ' + p.level.name : '') + '</p></div></div><div class="vgrid">' +
+      p.items.map(function (it) {
+        var img = it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '';
+        return '<div class="vc"><div class="vi">' + img + '</div><div class="vw">' + esc(it.w) + '</div>' + (it.tr ? '<div class="vt">' + esc(it.tr) + '</div>' : '<div class="vline"></div>') + '</div>';
+      }).join('') + '</div><div class="vfoot">DUO POP! · by BROT2YOU</div></div>';
+    $('print-area').innerHTML = html;
+    setTimeout(function () { window.print(); }, 300);
+  }
+
+  /* ---------------- atelier (jeux personnalisés) ---------------- */
+  function newDeck() {
+    var d = { id: uid(), name: 'Mon jeu de cartes', lang: S.lang, icon: '🎴', color: '#8E6CFF', items: [{ id: uid(), w: '', tr: '', img: '' }], created: Date.now() };
+    S.decks.push(d); save();
+    openEditor(d.id, true);
+  }
+  function duplicatePack() {
+    var p = view.pack;
+    var d = { id: uid(), name: p.title + ' (' + LANGS[p.lang].short + ')', lang: p.lang, icon: p.icon, color: p.color, created: Date.now(),
+      items: p.items.map(function (it) { return { id: uid(), w: it.w, tr: it.tr, img: it.img }; }) };
+    S.decks.push(d);
+    if (save()) toast('✅ Copie créée : modifie, ajoute ou retire des symboles !');
+    openEditor(d.id);
+  }
+  function openEditor(id, focusFirst) {
+    stopGame();
+    var d = deckById(id); if (!d) { view = { name: 'home' }; render(); return; }
+    view = { name: 'editor', deck: d };
+    render();
+    window.scrollTo(0, 0);
+    if (focusFirst) { var inp = document.querySelector('.edrow .edw'); if (inp) inp.focus(); }
+  }
+  function rowHTML(it) {
+    return '<div class="edrow" data-iid="' + esc(it.id) + '"><button class="edimg" data-a="pickimg" title="Choisir une illustration">' +
+      (it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '<span class="plus">＋</span>') + '</button>' +
+      '<input class="edw" data-f="w" value="' + esc(it.w) + '" placeholder="mot ou expression" maxlength="40">' +
+      '<input class="edt" data-f="tr" value="' + esc(it.tr) + '" placeholder="traduction (option)" maxlength="40">' +
+      '<button class="ico say" data-a="sayitem" title="Écouter">🔊</button>' +
+      '<button class="ico del" data-a="delitem" title="Supprimer">✕</button></div>';
+  }
+  function editorHTML() {
+    var d = view.deck;
+    var langs = ['en', 'es', 'de', 'it', 'fr', 'xx'];
+    var h = '<div class="packbar"><button class="btn sm" data-a="home">← Accueil</button><div class="ph"><span class="pico" style="--c:' + d.color + '">✏️</span><div><h2>Atelier de cartes</h2><p>Tes mots, tes images : DUO POP! fabrique les cartes tout seul.</p></div></div></div>';
+    h += '<div class="panel edmeta">' +
+      '<label class="fl"><span>Nom du jeu</span><input data-df="name" value="' + esc(d.name) + '" maxlength="60"></label>' +
+      '<div class="fl"><span>Langue des mots (pour la voix et les articles)</span><div class="seg">' + langs.map(function (l) {
+        return '<button class="' + (d.lang === l ? 'on' : '') + '" style="--c:' + LANGS[l].color + '" data-a="decklang" data-v="' + l + '">' + LANGS[l].name + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="fl"><span>Icône et couleur</span><div class="row wrap"><button class="edicon" data-a="deckicon" title="Changer l\'icône">' + (isImgData(d.icon) ? '<img src="' + d.icon + '" alt="">' : esc(d.icon || '🎴')) + '</button>' +
+      DECKCOLORS.map(function (c) { return '<button class="swatch' + (d.color === c ? ' on' : '') + '" style="background:' + c + '" data-a="deckcolor" data-v="' + c + '" aria-label="Couleur"></button>'; }).join('') + '</div></div></div>';
+    h += '<div class="panel"><div id="edstat" class="edstat"></div><div class="row wrap">' +
+      '<button class="btn primary" data-a="additem">＋ Un symbole</button>' +
+      '<button class="btn" data-a="bulk">📋 Coller une liste de mots</button>' +
+      '<label class="btn">🖼 Importer des images<input type="file" accept="image/*" multiple id="multiimg" class="vh-input"></label></div>' +
+      '<div class="edhead"><span>Illustration</span><span>Mot (langue du jeu)</span><span>Traduction FR (option)</span><span></span><span></span></div>' +
+      '<div id="edlist">' + d.items.map(rowHTML).join('') + '</div>' +
+      '<button class="btn addrow" data-a="additem">＋ Ajouter un symbole</button></div>';
+    h += '<div class="panel row wrap"><button class="btn primary" data-a="deckplay">▶ Jouer / imprimer</button><button class="btn" data-a="deckexport">⬇ Exporter pour un·e collègue</button><span style="flex:1"></span><button class="btn danger" data-a="deckdelete">🗑 Supprimer ce jeu</button></div>';
+    return h;
+  }
+  function edCount() {
+    return view.deck.items.filter(function (it) { return (it.w && String(it.w).replace(/\s/g, '')) || it.img; }).length;
+  }
+  function updStat() {
+    var el = $('edstat'); if (!el) return;
+    var n = edCount(), o = effOrder(n, 8), next = null, i;
+    for (i = 0; i < ORDERS.length; i++) if (ORDERS[i].n > n) { next = ORDERS[i]; break; }
+    var h;
+    if (!o) {
+      h = '🔸 <b>' + n + '</b> symbole' + (n > 1 ? 's' : '') + ' : encore <b>' + (7 - n) + '</b> pour pouvoir jouer (cartes de 3 symboles).';
+      el.className = 'edstat low';
+    } else {
+      h = '✅ <b>' + n + '</b> symboles → jusqu\'à <b>' + o.n + ' cartes de ' + o.k + ' symboles</b>.';
+      if (next) h += ' Ajoute-en <b>' + (next.n - n) + '</b> pour des cartes de ' + next.k + ' symboles (' + next.n + ' cartes).';
+      else h += ' C\'est le maximum : bravo !';
+      el.className = 'edstat';
+    }
+    el.innerHTML = h + '<br><small>Une ligne sans mot ni image est ignorée. Astuce : 31 symboles = le format idéal pour la classe.</small>';
+  }
+  function itemById(iid) {
+    var d = view.deck;
+    for (var i = 0; i < d.items.length; i++) if (d.items[i].id === iid) return d.items[i];
+    return null;
+  }
+
+  /* --- sélecteur d'illustration --- */
+  var LIB = null;
+  function emojiLib() {
+    if (LIB) return LIB;
+    LIB = []; var seen = {}, PL = [];
+    D.themes.forEach(function (t) {
+      t.items.forEach(function (s) {
+        var a = s.split('|');
+        var pc = pic(t.id + '-' + pad2(t.items.indexOf(s) + 1), '');
+        if (pc) PL.push({ e: pc, k: fold(a.slice(1).join(' ')), t: a[1] });
+        if (!seen[a[0]]) { seen[a[0]] = 1; LIB.push({ e: a[0], k: fold(a.slice(1).join(' ')), t: a[1] }); }
+      });
+    });
+    D.extras.forEach(function (s) {
+      var a = s.split('|');
+      if (!seen[a[0]]) { seen[a[0]] = 1; LIB.push({ e: a[0], k: fold(a.slice(1).join(' ')), t: a[1] }); }
+    });
+    LIB = PL.concat(LIB);
+    return LIB;
+  }
+  function openPicker(target) {
+    view.pick = target;
+    var lib = emojiLib();
+    showModal('<h3>Choisis une illustration</h3>' +
+      '<input class="psearch" id="psearch" placeholder="🔎 Chercher : chat, pizza, sun, Hund…" autocomplete="off">' +
+      '<div class="pgridemo" id="pgrid">' + lib.map(function (x) {
+        return '<button data-a="pickemo" data-emo="' + esc(x.e) + '" data-k="' + esc(x.k) + '" title="' + esc(x.t) + '">' + iconHTML(x.e) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="prow"><input id="pcustom" placeholder="…ou colle n\'importe quel emoji" maxlength="16"><button class="btn sm" data-a="pickcustom">OK</button></div>' +
+      '<div class="prow"><label class="btn sm">📷 Importer une image (photo, dessin…)<input type="file" accept="image/*" id="pfile" class="vh-input"></label>' +
+      (target.kind === 'item' ? '<button class="btn sm" data-a="picknone">🚫 Pas d\'image (mot seul)</button>' : '') + '</div>', 'wide');
+  }
+  function applyPick(img) {
+    var t = view.pick; if (!t) return;
+    if (t.kind === 'item') {
+      var it = itemById(t.iid); if (!it) return;
+      it.img = img || '';
+      var row = document.querySelector('.edrow[data-iid="' + t.iid + '"] .edimg');
+      if (row) row.innerHTML = it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '<span class="plus">＋</span>';
+    } else if (img) {
+      view.deck.icon = img;
+      var b = document.querySelector('.edicon');
+      if (b) b.innerHTML = isImgData(img) ? '<img src="' + img + '" alt="">' : esc(img);
+    }
+    save(); closeModal(); updStat();
+  }
+  function compressImage(file, max, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var s = Math.min(1, max / Math.max(img.width, img.height));
+          var w = Math.max(1, Math.round(img.width * s)), h = Math.max(1, Math.round(img.height * s));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var x = c.getContext('2d');
+          var alpha = /png|gif|webp|svg/i.test(file.type || '');
+          if (!alpha) { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
+          x.drawImage(img, 0, 0, w, h);
+          var out = alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.84);
+          if (alpha && out.length > 70000) {
+            x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+            out = c.toDataURL('image/jpeg', 0.84);
+          }
+          cb(out);
+        } catch (e) { cb(null); }
+      };
+      img.onerror = function () { cb(null); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(null); };
+    r.readAsDataURL(file);
+  }
+  function isEmojiLike(s) { return !!s && !/[A-Za-z0-9À-ɏͰ-ϿЀ-ӿ؀-ۿ一-鿿]/.test(s); }
+  function showBulk() {
+    showModal('<h3>📋 Coller une liste de mots</h3>' +
+      '<p>Un symbole par ligne. Tu peux ajouter une traduction et un emoji, séparés par <b>;</b> (dans n\'importe quel ordre pour l\'emoji).</p>' +
+      '<p class="tip">Exemples :<br>dog<br>cat ; le chat<br>bird ; l\'oiseau ; 🐦<br>🍎 ; apple ; la pomme</p>' +
+      '<textarea id="bulktxt" placeholder="un mot par ligne…"></textarea>' +
+      '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-a="bulkok">Ajouter ces mots</button></div>');
+    setTimeout(function () { var t = $('bulktxt'); if (t) t.focus(); }, 50);
+  }
+  function bulkAdd() {
+    var t = $('bulktxt'); if (!t) return;
+    var lines = String(t.value).split(/\r?\n/), added = 0, d = view.deck;
+    d.items = d.items.filter(function (it) { return it.w || it.img || it.tr; });
+    lines.forEach(function (line) {
+      var parts = line.split(/[;\t]/).map(function (x) { return x.replace(/^\s+|\s+$/g, ''); }).filter(function (x) { return x; });
+      if (!parts.length) return;
+      var img = '', txt = [];
+      parts.forEach(function (x) { if (!img && isEmojiLike(x)) img = x; else txt.push(x); });
+      if (!txt.length && !img) return;
+      d.items.push({ id: uid(), w: txt[0] || '', tr: txt[1] || '', img: img });
+      added++;
+    });
+    save(); closeModal(); render();
+    toast(added ? '✅ ' + added + ' symbole' + (added > 1 ? 's' : '') + ' ajouté' + (added > 1 ? 's' : '') : 'Aucune ligne reconnue.', !added);
+  }
+  function importImages(files) {
+    var list = [], i;
+    for (i = 0; i < files.length; i++) list.push(files[i]);
+    if (!list.length) return;
+    var d = view.deck, done = 0, ok = 0;
+    d.items = d.items.filter(function (it) { return it.w || it.img || it.tr; });
+    toast('⏳ Import de ' + list.length + ' image' + (list.length > 1 ? 's' : '') + '…');
+    (function next() {
+      if (done >= list.length) {
+        save(); render();
+        toast('✅ ' + ok + ' image' + (ok > 1 ? 's' : '') + ' importée' + (ok > 1 ? 's' : '') + ' — vérifie les mots !');
+        return;
+      }
+      var f = list[done++];
+      compressImage(f, 180, function (url) {
+        if (url) {
+          var name = String(f.name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_\-]+/g, ' ').replace(/^\s+|\s+$/g, '');
+          d.items.push({ id: uid(), w: name, tr: '', img: url });
+          ok++;
+        }
+        next();
+      });
+    })();
+  }
+  function importDecks(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var o = JSON.parse(r.result), arr = o.decks || (o.items ? [o] : []), n = 0;
+        arr.forEach(function (dk) {
+          if (!dk || !dk.items || !dk.items.length) return;
+          var nd = { id: uid(), name: String(dk.name || 'Jeu importé').slice(0, 60), lang: LANGS[dk.lang] ? dk.lang : 'xx', icon: dk.icon || '🎴', color: dk.color || '#8E6CFF', created: Date.now(),
+            items: dk.items.map(function (it) { return { id: uid(), w: String(it.w || '').slice(0, 40), tr: String(it.tr || '').slice(0, 40), img: (typeof it.img === 'string' && (isImgData(it.img) || it.img.length <= 16)) ? it.img : '' }; }) };
+          S.decks.push(nd); n++;
+        });
+        if (n && save()) { toast('📥 ' + n + ' jeu' + (n > 1 ? 'x' : '') + ' importé' + (n > 1 ? 's' : '') + ' !'); }
+        else if (!n) toast('Ce fichier ne contient pas de jeu DUO POP!.', true);
+        render();
+      } catch (e) { toast('Fichier illisible : ce n\'est pas un export DUO POP!.', true); }
+    };
+    r.readAsText(file);
+  }
+
+  /* ---------------- actions ---------------- */
+  var ACT = {
+    home: function () { stopGame(); closeModal(); view = { name: 'home' }; render(); window.scrollTo(0, 0); },
+    help: function () { showHelp(); },
+    sfx: function () { S.settings.sfx = !S.settings.sfx; save(); updHeader(); if (S.settings.sfx) sfx('ok'); },
+    voice: function () {
+      S.settings.voice = !S.settings.voice; save(); updHeader();
+      if (S.settings.voice) speak(LANGS[S.lang].hello, S.lang);
+      else if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    },
+    lang: function (t) {
+      S.lang = t.getAttribute('data-v'); save();
+      if (view.name === 'pack' && view.pack.official) {
+        var y = scrollYPos(); view.pack = getPack(view.pack.id); buildPreview(); render(); window.scrollTo(0, y);
+      } else rerenderKeep();
+    },
+    pack: function (t) { openPack(t.getAttribute('data-id')); },
+    opt: function (t) {
+      var k = t.getAttribute('data-k'), v = t.getAttribute('data-v');
+      if (k === 'maxK') v = Number(v);
+      else if (k === 'articles') v = (v === 'true');
+      S.settings[k] = v; save();
+      if (view.name === 'pack') { buildPreview(); rerenderKeep(); }
+    },
+    reshuffle: function () { buildPreview(); rerenderKeep(); },
+    solo: function (t) { startSolo(t.getAttribute('data-v')); },
+    duel: function () { startDuel(); },
+    classe: function () { view.tn = 0; classSetup(); },
+    tcount: function (t) { S.teams = readTeamNames(); classSetup(Number(t.getAttribute('data-v'))); },
+    ttimer: function (t) { S.teams = readTeamNames(); S.settings.timer = Number(t.getAttribute('data-v')); save(); classSetup(view.tn); },
+    tgo: function () { var names = readTeamNames(); S.teams = names; save(); startClass(names); },
+    print: function (t) { doPrint(t.getAttribute('data-v') === '1'); },
+    printvocab: function () { doPrintVocab(); },
+    dup: function () { duplicatePack(); },
+    edit: function () { if (view.pack && view.pack.deck) openEditor(view.pack.deck.id); },
+    newdeck: function () { newDeck(); },
+    exportall: function () {
+      if (!S.decks.length) { toast('Aucun jeu personnalisé à exporter.', true); return; }
+      download('duopop-mes-jeux.json', { app: 'DUO POP!', version: 1, decks: S.decks });
+    },
+    sayw: function (t) { speak(t.getAttribute('data-w'), t.getAttribute('data-l')); },
+    quit: function () { var id = view.pack.id; stopGame(); openPack(id); },
+    facing: function () {
+      S.settings.facing = !S.settings.facing; save();
+      var g = $('gd'); if (g) g.className = 'game g-duel' + (S.settings.facing ? ' facing' : '');
+      var b = closest(document.querySelector('[data-a="facing"]'), 'button');
+      if (b) b.innerHTML = '⇅ ' + (S.settings.facing ? 'Côte à côte' : 'Face à face');
+    },
+    reveal: function () { classReveal(); },
+    next: function () { classNext(); },
+    team: function (t) { classAward(Number(t.getAttribute('data-i'))); },
+    mclose: function () { closeModal(); },
+    mbg: function () { closeModal(); },
+    yes: function () { var f = pendingYes; closeModal(); if (f) f(); },
+    again: function () { closeModal(); if (lastStart) lastStart(); },
+    backpack: function () { closeModal(); var id = view.pack.id; stopGame(); openPack(id); },
+    /* atelier */
+    additem: function () {
+      var it = { id: uid(), w: '', tr: '', img: '' };
+      view.deck.items.push(it); save();
+      var list = $('edlist');
+      var tmp = document.createElement('div'); tmp.innerHTML = rowHTML(it);
+      list.appendChild(tmp.firstChild);
+      var inp = list.lastChild.querySelector('.edw'); if (inp) inp.focus();
+      updStat();
+    },
+    delitem: function (t) {
+      var row = closest(t, '.edrow'), iid = row.getAttribute('data-iid');
+      view.deck.items = view.deck.items.filter(function (it) { return it.id !== iid; });
+      row.parentNode.removeChild(row); save(); updStat();
+    },
+    sayitem: function (t) {
+      var it = itemById(closest(t, '.edrow').getAttribute('data-iid'));
+      if (it && it.w) speak(it.w, view.deck.lang); else toast('Écris d\'abord un mot.');
+    },
+    pickimg: function (t) { openPicker({ kind: 'item', iid: closest(t, '.edrow').getAttribute('data-iid') }); },
+    deckicon: function () { openPicker({ kind: 'icon' }); },
+    pickemo: function (t) { applyPick(t.getAttribute('data-emo')); },
+    picknone: function () { applyPick(''); },
+    pickcustom: function () {
+      var v = String(($('pcustom') || {}).value || '').replace(/^\s+|\s+$/g, '');
+      if (!v) { toast('Colle un emoji dans le champ.', true); return; }
+      applyPick(v);
+    },
+    bulk: function () { showBulk(); },
+    bulkok: function () { bulkAdd(); },
+    decklang: function (t) { view.deck.lang = t.getAttribute('data-v'); save(); rerenderKeep(); },
+    deckcolor: function (t) { view.deck.color = t.getAttribute('data-v'); save(); rerenderKeep(); },
+    deckplay: function () { save(); openPack('my:' + view.deck.id); },
+    deckexport: function () {
+      var d = view.deck;
+      download('duopop-' + slug(d.name) + '.json', { app: 'DUO POP!', version: 1, decks: [d] });
+    },
+    deckdelete: function () {
+      var d = view.deck;
+      confirmBox('Le jeu « ' + esc(d.name) + ' » sera supprimé de cet appareil. Pense à l\'exporter avant si tu veux le garder.', '🗑 Supprimer', function () {
+        S.decks = S.decks.filter(function (x) { return x.id !== d.id; });
+        save(); view = { name: 'home' }; render(); toast('Jeu supprimé.');
+      });
+    }
+  };
+
+  /* ---------------- écouteurs ---------------- */
+  function itemBySid(sid, role) {
+    var p = role === 'deco' ? HOMEPACK : view.pack;
+    if (!p) return null;
+    for (var i = 0; i < p.items.length; i++) if (p.items[i].id === sid) return p.items[i];
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var s = closest(e.target, '.sym');
+    if (s) {
+      var role = s.getAttribute('data-role');
+      if (role === 'prev' || role === 'deco') {
+        ac();
+        var it = itemBySid(s.getAttribute('data-sid'), role);
+        if (it) {
+          speak(it.w, role === 'deco' ? S.lang : view.pack.lang);
+          var inn = s.querySelector('.in'); if (inn) { inn.className = 'in'; void inn.offsetWidth; inn.className = 'in bump'; }
+        }
+      }
+      return;
+    }
+    var t = closest(e.target, '[data-a]');
+    if (!t) return;
+    var a = t.getAttribute('data-a');
+    if (a === 'mbg' && e.target !== t) return;
+    if (t.tagName === 'LABEL') return;
+    if (t.disabled) return;
+    var fn = ACT[a];
+    if (fn) { ac(); fn(t, e); }
+  });
+  function onDown(e) {
+    if (!G) return;
+    var s = closest(e.target, '.sym'); if (!s) return;
+    var role = s.getAttribute('data-role');
+    if (role === 'prev' || role === 'deco' || role === 'print') return;
+    if (e.cancelable) e.preventDefault();
+    ac();
+    var sid = s.getAttribute('data-sid');
+    if (G.type === 'solo') soloHit(sid, s);
+    else if (G.type === 'duel') duelHit(role, sid, s);
+    else if (G.type === 'class') classHit(sid, s);
+  }
+  if (window.PointerEvent) document.addEventListener('pointerdown', onDown, false);
+  else { document.addEventListener('touchstart', onDown, false); document.addEventListener('mousedown', onDown, false); }
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'psearch') {
+      var q = fold(t.value), bs = $('pgrid').querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) bs[i].style.display = (!q || bs[i].getAttribute('data-k').indexOf(q) > -1) ? '' : 'none';
+      return;
+    }
+    if (view.name !== 'editor') return;
+    var f = t.getAttribute('data-f'), df = t.getAttribute('data-df');
+    if (f) {
+      var it = itemById(closest(t, '.edrow').getAttribute('data-iid'));
+      if (it) { it[f] = t.value; saveSoon(); updStat(); }
+    } else if (df) {
+      view.deck[df] = t.value; saveSoon();
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'pfile' && t.files && t.files[0]) {
+      compressImage(t.files[0], 180, function (url) {
+        if (url) applyPick(url); else toast('Image illisible.', true);
+      });
+    } else if (t.id === 'multiimg' && t.files && t.files.length) {
+      importImages(t.files);
+    } else if (t.id === 'importfile' && t.files && t.files[0]) {
+      importDecks(t.files[0]);
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (e.key === 'Escape' || e.keyCode === 27) {
+      if ($('modal-root').innerHTML && !document.querySelector('.mo:not([data-a])')) closeModal();
+      return;
+    }
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (e.target.id === 'pcustom' && (e.key === 'Enter' || e.keyCode === 13)) ACT.pickcustom();
+      return;
+    }
+    if (!G || G.type !== 'class' || G.ended || $('modal-root').innerHTML) return;
+    var k = e.key || '';
+    if (k === ' ' || k === 'Spacebar' || e.keyCode === 32) { e.preventDefault(); if (G.revealed) classNext(); else classReveal(); }
+    else if (k === 'r' || k === 'R') classReveal();
+    else if (/^[1-4]$/.test(k)) classAward(Number(k) - 1);
+    else if (k === 'ArrowRight' || k === 'n' || k === 'N') classNext();
+  });
+  window.addEventListener('afterprint', function () { $('print-area').innerHTML = ''; });
+
+  /* ---------------- démarrage ---------------- */
+  load();
+  render();
+
+  /* accès de test (non utilisé par l'interface) */
+  window.DUOPOP = { planeCards: planeCards, effOrder: effOrder, getPack: getPack, buildDeck: buildDeck, common: common, S: S, ACT: ACT, view: function () { return view; }, G: function () { return G; } };
+})();
+</script>
+</body>
+</html>
