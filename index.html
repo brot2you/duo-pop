@@ -32,7 +32,11 @@ body.ingame .top{display:none}
 .lg-by{font:600 12px 'Fredoka',system-ui,sans-serif;margin-left:8px;color:#777;align-self:flex-end}
 .top-r{display:flex;gap:8px}
 .tb{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:19px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);padding:0}
-.tb.off{background:#e9e6df;opacity:.6}
+.tb .ui{width:30px;height:30px;vertical-align:middle}
+.ui{width:1.3em;height:1.3em;vertical-align:-.3em;display:inline-block;object-fit:contain}
+.pi .ui,.pico .ui{width:100%;height:100%;padding:3px}
+.ccb .ui{width:20px;height:20px;display:block}
+.tb.off{background:#e9e6df}
 main{max-width:1200px;margin:0 auto;padding:18px 16px 40px}
 body.ingame main{max-width:none;padding:0}
 /* ---------- generic ---------- */
@@ -82,6 +86,14 @@ kbd{font:600 11px monospace;border:1.5px solid #888;border-radius:4px;padding:0 
 .ptile small{display:block;font-size:13px;color:#555;margin-top:3px;font-weight:700}
 .ptile.mega{background:repeating-linear-gradient(-45deg,#fff,#fff 10px,#FFFBEA 10px,#FFFBEA 20px)}
 .ptile.ghost{border-style:dashed;background:rgba(255,255,255,.6);box-shadow:none}
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.crumb{font:600 16px 'Fredoka',system-ui,sans-serif;border:2px solid transparent;background:none;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.crumb:hover{border-color:var(--ink);background:#fff}.crumb.on{background:#fff;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.sepc{font:700 18px 'Fredoka',system-ui,sans-serif;color:#999}
+.ftools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ptile.folder{background:linear-gradient(#fff,#fff) padding-box;border-top-left-radius:6px}
+.ptile.folder .pi{border-radius:14px}
+.fsel{font:700 16px 'Nunito',system-ui,sans-serif;border:2.5px solid var(--ink);border-radius:12px;padding:9px 12px;width:100%;background:#fff;color:var(--ink)}
 .mydecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
 footer{text-align:center;padding:34px 10px 12px;font:600 14px 'Fredoka',system-ui,sans-serif;color:#666;line-height:1.6}
 /* ---------- pack ---------- */
@@ -233,6 +245,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .edrow{padding:7px 0;border-top:1.5px dashed #ddd}
 .edimg{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ink);background:var(--cream);font-size:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;line-height:1}
 .edimg img{width:100%;height:100%;object-fit:cover}
+.edimg{position:relative}.ccb{position:absolute;right:-6px;bottom:-6px;font:700 9px 'Fredoka',system-ui,sans-serif;color:var(--ink)}
 .edimg .plus{font-size:22px;color:#999}
 .ico{width:38px;height:38px;border-radius:10px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-size:16px;padding:0;color:var(--ink)}
 .ico.del:hover{background:#FFE1E1}
@@ -246,10 +259,16 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .swatch.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
 .edicon{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--ink);background:var(--cream);font-size:29px;cursor:pointer;overflow:hidden;padding:0;line-height:1}
 .edicon img{width:100%;height:100%;object-fit:cover}
-.pgridemo{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;max-height:42vh;overflow:auto;padding:6px;border:2px solid #eee;border-radius:14px;margin:10px 0;-webkit-overflow-scrolling:touch}
+.pgridemo{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;max-height:26vh;overflow:auto;padding:6px;border:2px solid #eee;border-radius:14px;margin:10px 0;-webkit-overflow-scrolling:touch}
 .pgridemo button img{width:44px;height:44px;object-fit:contain;display:block;margin:auto}
 .pgridemo button{font-size:28px;height:50px;border:0;background:var(--cream);border-radius:12px;cursor:pointer;padding:0}
 .pgridemo button:hover{background:var(--y)}
+.freebox{margin-top:18px;padding-top:12px;border-top:2px dashed #ddd}.freebox h4{margin:0 0 6px}
+#freeq{flex:1;min-width:180px;font:700 16px 'Nunito',system-ui,sans-serif;border:2.5px solid var(--ink);border-radius:12px;padding:9px 12px}
+.freegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px;max-height:40vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.freeit{position:relative;height:92px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;padding:4px;overflow:hidden}
+.freeit:hover{background:var(--y)}.freeit img{width:100%;height:100%;object-fit:contain;display:block}
+.freeit span{position:absolute;left:3px;bottom:3px;font:600 9px 'Fredoka',system-ui,sans-serif;background:rgba(29,29,53,.8);color:#fff;border-radius:6px;padding:1px 5px;max-width:90%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 #pcustom{flex:1;min-width:150px;width:auto}
 .mbox textarea{min-height:200px;font:600 16px/1.5 'Nunito',system-ui,sans-serif;resize:vertical}
@@ -281,6 +300,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
  .vw{font:600 4.4mm 'Fredoka',system-ui,sans-serif;margin-top:1mm}
  .vt{font-size:3.3mm;color:#666;font-style:italic}
  .vline{border-bottom:.3mm dashed #999;height:6mm;margin-top:1mm}
+ .vcred{margin-top:5mm;font-size:2.6mm;color:#555;break-inside:avoid}.vcred ol{margin:1mm 0 0;padding-left:5mm}
  .vfoot{margin-top:5mm;text-align:center;font-size:3mm;color:#888}
 }
 </style>
@@ -290,7 +310,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   <header class="top">
     <button class="logo" data-a="home" aria-label="Accueil"><img class="lg-img" src="img/logo.png" alt="DUO POP!" onerror="this.style.display='none';this.nextSibling.style.display='inline-flex'"><span class="lg-fb" style="display:none;align-items:center"><span class="lg-c c1"></span><span class="lg-c c2"></span><span class="lg-t">DUO <span>POP!</span></span></span><span class="lg-by">by BROT2YOU</span></button>
     <div class="top-r">
-      <button class="tb" data-a="help" title="Comment jouer ?" aria-label="Aide">❓</button>
+      <button class="tb" data-a="help" title="Comment jouer ?" aria-label="Aide"><img class="ui" src="img/ui-help.png" alt="?" onerror="this.outerHTML='❓'"></button>
       <button class="tb" id="bSfx" data-a="sfx" title="Effets sonores" aria-label="Effets sonores">🔔</button>
       <button class="tb" id="bVoice" data-a="voice" title="Lecture des mots à voix haute" aria-label="Voix">🗣️</button>
     </div>
@@ -583,7 +603,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   "🔔|la notification|notification|la notificación|die Benachrichtigung|la notifica"
  ]}
 ],
-"pics":["animals-01", "animals-02", "animals-03", "animals-04", "animals-05", "animals-06", "animals-07", "animals-08", "animals-09", "animals-10", "animals-11", "animals-12", "animals-13", "animals-14", "animals-15", "animals-16", "animals-17", "animals-18", "animals-19", "animals-20", "animals-21", "animals-22", "animals-23", "animals-24", "animals-25", "animals-26", "animals-27", "animals-28", "animals-29", "animals-30", "animals-31", "animals-32", "back-round", "back-square", "clothes-01", "clothes-02", "clothes-03", "clothes-04", "clothes-05", "clothes-06", "clothes-07", "clothes-08", "clothes-09", "clothes-10", "clothes-11", "clothes-12", "clothes-13", "clothes-14", "clothes-15", "clothes-16", "clothes-17", "clothes-18", "clothes-19", "clothes-20", "clothes-21", "clothes-22", "clothes-23", "clothes-24", "clothes-25", "clothes-26", "clothes-27", "clothes-28", "clothes-29", "clothes-30", "clothes-31", "clothes-32", "food-01", "food-02", "food-03", "food-04", "food-05", "food-06", "food-07", "food-08", "food-09", "food-10", "food-11", "food-12", "food-13", "food-14", "food-15", "food-16", "food-17", "food-18", "food-19", "food-20", "food-21", "food-22", "food-23", "food-24", "food-25", "food-26", "food-27", "food-28", "food-29", "food-30", "food-31", "food-32", "hobbies-01", "hobbies-02", "hobbies-03", "hobbies-04", "hobbies-05", "hobbies-06", "hobbies-07", "hobbies-08", "hobbies-09", "hobbies-10", "hobbies-11", "hobbies-12", "hobbies-13", "hobbies-14", "hobbies-15", "hobbies-16", "hobbies-17", "hobbies-18", "hobbies-19", "hobbies-20", "hobbies-21", "hobbies-22", "hobbies-23", "hobbies-24", "hobbies-25", "hobbies-26", "hobbies-27", "hobbies-28", "hobbies-29", "hobbies-30", "hobbies-31", "hobbies-32", "icon-all", "icon-animals", "icon-app", "icon-clothes", "icon-create", "icon-food", "icon-hobbies", "icon-import", "icon-nature", "icon-school", "icon-tech", "icon-town", "logo", "nature-01", "nature-02", "nature-03", "nature-04", "nature-05", "nature-06", "nature-07", "nature-08", "nature-09", "nature-10", "nature-11", "nature-12", "nature-13", "nature-14", "nature-15", "nature-16", "nature-17", "nature-18", "nature-19", "nature-20", "nature-21", "nature-22", "nature-23", "nature-24", "nature-25", "nature-26", "nature-27", "nature-28", "nature-29", "nature-30", "nature-31", "nature-32", "school-01", "school-02", "school-03", "school-04", "school-05", "school-06", "school-07", "school-08", "school-09", "school-10", "school-11", "school-12", "school-13", "school-14", "school-15", "school-16", "school-17", "school-18", "school-19", "school-20", "school-21", "school-22", "school-23", "school-24", "school-25", "school-26", "school-27", "school-28", "school-29", "school-30", "school-31", "school-32", "tech-01", "tech-02", "tech-03", "tech-04", "tech-05", "tech-06", "tech-07", "tech-08", "tech-09", "tech-10", "tech-11", "tech-12", "tech-13", "tech-14", "tech-15", "tech-16", "tech-17", "tech-18", "tech-19", "tech-20", "tech-21", "tech-22", "tech-23", "tech-24", "tech-25", "tech-26", "tech-27", "tech-28", "tech-29", "tech-30", "tech-31", "tech-32", "town-01", "town-02", "town-03", "town-04", "town-05", "town-06", "town-07", "town-08", "town-09", "town-10", "town-11", "town-12", "town-13", "town-14", "town-15", "town-16", "town-17", "town-18", "town-19", "town-20", "town-21", "town-22", "town-23", "town-24", "town-25", "town-26", "town-27", "town-28", "town-29", "town-30", "town-31", "town-32"],
+"pics":["animals-01", "animals-02", "animals-03", "animals-04", "animals-05", "animals-06", "animals-07", "animals-08", "animals-09", "animals-10", "animals-11", "animals-12", "animals-13", "animals-14", "animals-15", "animals-16", "animals-17", "animals-18", "animals-19", "animals-20", "animals-21", "animals-22", "animals-23", "animals-24", "animals-25", "animals-26", "animals-27", "animals-28", "animals-29", "animals-30", "animals-31", "animals-32", "back-round", "back-square", "clothes-01", "clothes-02", "clothes-03", "clothes-04", "clothes-05", "clothes-06", "clothes-07", "clothes-08", "clothes-09", "clothes-10", "clothes-11", "clothes-12", "clothes-13", "clothes-14", "clothes-15", "clothes-16", "clothes-17", "clothes-18", "clothes-19", "clothes-20", "clothes-21", "clothes-22", "clothes-23", "clothes-24", "clothes-25", "clothes-26", "clothes-27", "clothes-28", "clothes-29", "clothes-30", "clothes-31", "clothes-32", "food-01", "food-02", "food-03", "food-04", "food-05", "food-06", "food-07", "food-08", "food-09", "food-10", "food-11", "food-12", "food-13", "food-14", "food-15", "food-16", "food-17", "food-18", "food-19", "food-20", "food-21", "food-22", "food-23", "food-24", "food-25", "food-26", "food-27", "food-28", "food-29", "food-30", "food-31", "food-32", "hobbies-01", "hobbies-02", "hobbies-03", "hobbies-04", "hobbies-05", "hobbies-06", "hobbies-07", "hobbies-08", "hobbies-09", "hobbies-10", "hobbies-11", "hobbies-12", "hobbies-13", "hobbies-14", "hobbies-15", "hobbies-16", "hobbies-17", "hobbies-18", "hobbies-19", "hobbies-20", "hobbies-21", "hobbies-22", "hobbies-23", "hobbies-24", "hobbies-25", "hobbies-26", "hobbies-27", "hobbies-28", "hobbies-29", "hobbies-30", "hobbies-31", "hobbies-32", "icon-all", "icon-animals", "icon-app", "icon-clothes", "icon-create", "icon-food", "icon-hobbies", "icon-import", "icon-nature", "icon-school", "icon-tech", "icon-town", "logo", "nature-01", "nature-02", "nature-03", "nature-04", "nature-05", "nature-06", "nature-07", "nature-08", "nature-09", "nature-10", "nature-11", "nature-12", "nature-13", "nature-14", "nature-15", "nature-16", "nature-17", "nature-18", "nature-19", "nature-20", "nature-21", "nature-22", "nature-23", "nature-24", "nature-25", "nature-26", "nature-27", "nature-28", "nature-29", "nature-30", "nature-31", "nature-32", "school-01", "school-02", "school-03", "school-04", "school-05", "school-06", "school-07", "school-08", "school-09", "school-10", "school-11", "school-12", "school-13", "school-14", "school-15", "school-16", "school-17", "school-18", "school-19", "school-20", "school-21", "school-22", "school-23", "school-24", "school-25", "school-26", "school-27", "school-28", "school-29", "school-30", "school-31", "school-32", "tech-01", "tech-02", "tech-03", "tech-04", "tech-05", "tech-06", "tech-07", "tech-08", "tech-09", "tech-10", "tech-11", "tech-12", "tech-13", "tech-14", "tech-15", "tech-16", "tech-17", "tech-18", "tech-19", "tech-20", "tech-21", "tech-22", "tech-23", "tech-24", "tech-25", "tech-26", "tech-27", "tech-28", "tech-29", "tech-30", "tech-31", "tech-32", "town-01", "town-02", "town-03", "town-04", "town-05", "town-06", "town-07", "town-08", "town-09", "town-10", "town-11", "town-12", "town-13", "town-14", "town-15", "town-16", "town-17", "town-18", "town-19", "town-20", "town-21", "town-22", "town-23", "town-24", "town-25", "town-26", "town-27", "town-28", "town-29", "town-30", "town-31", "town-32", "ui-class", "ui-credit", "ui-deck", "ui-delete", "ui-duel", "ui-edit", "ui-export", "ui-folder", "ui-folder-new", "ui-folder-open", "ui-folder-up", "ui-free-search", "ui-help", "ui-home", "ui-images", "ui-list", "ui-palette", "ui-play", "ui-preview", "ui-print", "ui-solo", "ui-sound-off", "ui-sound-on", "ui-split", "ui-swap", "ui-timer", "ui-vocab", "ui-voice-off", "ui-voice-on", "ui-words"],
 "extras":[
  "😀|le sourire|smile","😢|triste|sad","😡|en colère|angry","😱|la peur|scared","😴|dormir|sleep","🤒|malade|ill","😂|rire|laugh","😍|amoureux|in love","🤔|réfléchir|think","😎|cool|cool",
  "👋|bonjour|hello","👍|d'accord|ok","👏|applaudir|clap","💪|fort|strong","🙏|merci|thank you","❤️|le cœur|heart","👶|le bébé|baby","👦|le garçon|boy","👧|la fille|girl","👵|la grand-mère|grandmother",
@@ -657,7 +677,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 
   var KEY = 'duopop_v1';
   var DEF = { shape: 'round', display: 'split', maxK: 6, rotation: 'light', sizes: 'vary', style: 'pop', ink: 'multi', articles: true, font: 'round', sfx: true, voice: true, facing: false, timer: 0 };
-  var S = { lang: 'en', settings: clone(DEF), decks: [], scores: {}, teams: null };
+  var S = { lang: 'en', settings: clone(DEF), decks: [], folders: [], curFolder: '', scores: {}, teams: null };
   var view = { name: 'home' };
   var G = null;
   var lastStart = null;
@@ -711,6 +731,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   var PICS = {};
   (D.pics || []).forEach(function (n) { PICS[n] = 1; });
   function pic(name, fallback) { return PICS[name] ? 'img/' + name + '.png' : fallback; }
+  function ui(n, e) { return PICS['ui-' + n] ? '<img class="ui" src="img/ui-' + n + '.png" alt="">' : e; }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function iconHTML(v) { return isImgData(v) ? '<img src="' + v + '" alt="">' : esc(v); }
   function fmtTime(sec) {
@@ -736,6 +757,8 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
         }
       }
       if (o.decks && o.decks.length) S.decks = o.decks;
+      if (o.folders && o.folders.length) S.folders = o.folders;
+      if (o.curFolder) S.curFolder = o.curFolder;
       if (o.scores) S.scores = o.scores;
       if (o.teams) S.teams = o.teams;
     } catch (e) { /* données illisibles : on repart à zéro */ }
@@ -743,7 +766,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   function save() {
     try {
       S.settings.v2 = 1;
-      localStorage.setItem(KEY, JSON.stringify({ lang: S.lang, settings: S.settings, decks: S.decks, scores: S.scores, teams: S.teams }));
+      localStorage.setItem(KEY, JSON.stringify({ lang: S.lang, settings: S.settings, decks: S.decks, folders: S.folders, curFolder: S.curFolder, scores: S.scores, teams: S.teams }));
       return true;
     } catch (e) {
       toast('⚠️ Mémoire du navigateur pleine : allège les images ou exporte tes jeux.', true);
@@ -851,7 +874,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
         items: d.items.filter(function (it) {
           return (it.w && String(it.w).replace(/\s/g, '')) || it.img;
         }).map(function (it) {
-          return { id: it.id, img: it.img || '', w: String(it.w || '').replace(/^\s+|\s+$/g, ''), tr: String(it.tr || '').replace(/^\s+|\s+$/g, '') };
+          return { id: it.id, img: it.img || '', w: String(it.w || '').replace(/^\s+|\s+$/g, ''), tr: String(it.tr || '').replace(/^\s+|\s+$/g, ''), credit: it.credit || '' };
         })
       };
     }
@@ -1052,9 +1075,9 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   }
   function updHeader() {
     var a = $('bSfx'), b = $('bVoice');
-    a.textContent = S.settings.sfx ? '🔔' : '🔕';
+    a.innerHTML = S.settings.sfx ? ui('sound-on', '🔔') : ui('sound-off', '🔕');
     a.className = 'tb' + (S.settings.sfx ? '' : ' off');
-    b.textContent = S.settings.voice ? '🗣️' : '🤐';
+    b.innerHTML = S.settings.voice ? ui('voice-on', '🗣️') : ui('voice-off', '🤐');
     b.className = 'tb' + (S.settings.voice ? '' : ' off');
   }
   function download(name, obj) {
@@ -1109,18 +1132,121 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     });
     h += '</div>';
 
-    h += '<h2 class="sec">✏️ Mes jeux personnalisés <small>— tes mots, tes images, toutes les langues</small></h2><div class="mydecks">';
-    h += '<button class="ptile ghost" data-a="newdeck"><span class="pi" style="--c:#fff">' + iconHTML(pic('icon-create', '＋')) + '</span><span><b>Créer un jeu</b><small>Mots, emojis ou tes propres images</small></span></button>';
+    h += '<h2 class="sec">' + ui('edit', '✏️') + ' Mes jeux personnalisés <small>— tes mots, tes images, toutes les langues</small></h2>';
+    h += myDecksHTML();
+    h += '<footer>DUO POP! · by BROT2YOU · gratuit, sans compte, sans pub<br>Tes jeux sont enregistrés sur cet appareil : pense à les exporter pour les partager.</footer>';
+    return h;
+  }
+  /* ---------------- dossiers ---------------- */
+  function folderById(id) { for (var i = 0; i < S.folders.length; i++) if (S.folders[i].id === id) return S.folders[i]; return null; }
+  function childFolders(pid) {
+    return S.folders.filter(function (f) { return (f.parent || '') === (pid || ''); }).sort(function (a, b) { return a.name.localeCompare(b.name, 'fr'); });
+  }
+  function decksIn(fid) {
+    return S.decks.filter(function (d) { var f = d.folderId || ''; if (f && !folderById(f)) f = ''; return f === (fid || ''); });
+  }
+  function folderPath(fid) {
+    var out = [], f = folderById(fid), guard = 0;
+    while (f && guard++ < 50) { out.unshift(f); f = folderById(f.parent); }
+    return out;
+  }
+  function isInside(fid, ancestorId) {
+    var f = folderById(fid), guard = 0;
+    while (f && guard++ < 50) { if (f.id === ancestorId) return true; f = folderById(f.parent); }
+    return false;
+  }
+  function subtreeCount(fid) {
+    var nd = decksIn(fid).length, nf = 0;
+    childFolders(fid).forEach(function (c) { var r = subtreeCount(c.id); nd += r[0]; nf += 1 + r[1]; });
+    return [nd, nf];
+  }
+  function folderOptions(sel, excludeId) {
+    var h = '<option value=""' + (!sel ? ' selected' : '') + '>🏠 Mes jeux (racine)</option>';
+    (function walk(pid, depth) {
+      childFolders(pid).forEach(function (f) {
+        if (excludeId && (f.id === excludeId || isInside(f.id, excludeId))) return;
+        h += '<option value="' + esc(f.id) + '"' + (sel === f.id ? ' selected' : '') + '>' + new Array(depth + 2).join('   ') + '📁 ' + esc(f.name) + '</option>';
+        walk(f.id, depth + 1);
+      });
+    })('', 0);
+    return h;
+  }
+  function myDecksHTML() {
+    if (S.curFolder && !folderById(S.curFolder)) S.curFolder = '';
+    var cur = S.curFolder, path = folderPath(cur), h = '';
+    h += '<div class="crumbs"><button class="crumb' + (cur ? '' : ' on') + '" data-a="openfolder" data-id="">' + ui('home', '🏠') + ' Mes jeux</button>';
+    path.forEach(function (f, i) { h += '<span class="sepc">›</span><button class="crumb' + (i === path.length - 1 ? ' on' : '') + '" data-a="openfolder" data-id="' + esc(f.id) + '">' + ui('folder', '📁') + ' ' + esc(f.name) + '</button>'; });
+    h += '</div>';
+    h += '<div class="ftools"><button class="btn sm" data-a="newfolder">' + ui('folder-new', '📁＋') + ' Nouveau dossier</button>';
+    if (cur) h += '<button class="btn sm" data-a="editfolder">' + ui('edit', '✏️') + ' Renommer / déplacer</button><button class="btn sm" data-a="exportfolder">' + ui('export', '⬇') + ' Exporter ce dossier</button><button class="btn sm danger" data-a="delfolder">' + ui('delete', '🗑') + ' Supprimer le dossier</button>';
+    h += '</div><div class="mydecks">';
+    if (cur) {
+      var par = folderById(cur).parent || '';
+      h += '<button class="ptile ghost" data-a="openfolder" data-id="' + esc(par) + '"><span class="pi" style="--c:#fff">' + ui('folder-up', '⤴️') + '</span><span><b>Dossier parent</b><small>' + (par ? esc(folderById(par).name) : 'Mes jeux') + '</small></span></button>';
+    }
+    childFolders(cur).forEach(function (f) {
+      var c = subtreeCount(f.id);
+      h += '<button class="ptile folder" style="--c:' + (f.color || '#FFD23F') + '" data-a="openfolder" data-id="' + esc(f.id) + '"><span class="pi">' + ui('folder', '📁') + '</span><span><b>' + esc(f.name) + '</b><small>' +
+        c[0] + ' jeu' + (c[0] > 1 ? 'x' : '') + (c[1] ? ' · ' + c[1] + ' sous-dossier' + (c[1] > 1 ? 's' : '') : '') + '</small></span></button>';
+    });
+    h += '<button class="ptile ghost" data-a="newdeck"><span class="pi" style="--c:#fff">' + iconHTML(pic('icon-create', '＋')) + '</span><span><b>Créer un jeu</b><small>' + (cur ? 'Dans ce dossier' : 'Mots, emojis ou tes propres images') + '</small></span></button>';
     h += '<label class="ptile ghost"><span class="pi" style="--c:#fff">' + iconHTML(pic('icon-import', '📥')) + '</span><span><b>Importer un jeu</b><small>Fichier .json partagé par un·e collègue</small></span><input type="file" id="importfile" accept=".json,application/json" class="vh-input"></label>';
-    S.decks.forEach(function (dk) {
+    decksIn(cur).forEach(function (dk) {
       var n = dk.items.filter(function (it) { return (it.w && String(it.w).replace(/\s/g, '')) || it.img; }).length;
       var lang = LANGS[dk.lang] ? dk.lang : 'xx';
       h += '<button class="ptile" style="--c:' + (dk.color || '#8E6CFF') + '" data-a="pack" data-id="my:' + dk.id + '"><span class="pi">' + (isImgData(dk.icon) ? '<img src="' + dk.icon + '" alt="">' : esc(dk.icon || '🎴')) + '</span><span><b>' + esc(dk.name || 'Mon jeu') + '</b><small>' + n + ' symboles · ' + LANGS[lang].name + '</small></span></button>';
     });
     h += '</div>';
-    if (S.decks.length) h += '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sm" data-a="exportall">⬇ Sauvegarder tous mes jeux (.json)</button></div>';
-    h += '<footer>DUO POP! · by BROT2YOU · gratuit, sans compte, sans pub<br>Tes jeux sont enregistrés sur cet appareil : pense à les exporter pour les partager.</footer>';
+    if (S.decks.length || S.folders.length) h += '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sm" data-a="exportall">' + ui('export', '⬇') + ' Sauvegarder tous mes jeux et dossiers (.json)</button></div>';
     return h;
+  }
+  function folderModal(f) {
+    view.fedit = f ? f.id : null;
+    var cols = ['#FFD23F', '#FF5C8A', '#2EC4B6', '#3A86FF', '#FF8C42', '#8E6CFF', '#3DBE7A'];
+    view.fcolor = (f && f.color) || '#FFD23F';
+    showModal('<h3>' + (f ? '' + ui('edit', '✏️') + ' Modifier le dossier' : '' + ui('folder', '📁') + ' Nouveau dossier') + '</h3>' +
+      '<label class="fl"><span>Nom</span><input id="fname" maxlength="40" value="' + esc(f ? f.name : '') + '" placeholder="ex. 6e A, Espagnol, Noël…"></label>' +
+      '<label class="fl" style="display:block;margin-top:12px"><span>Ranger dans</span><select id="fparent" class="fsel">' + folderOptions(f ? (f.parent || '') : S.curFolder, f ? f.id : null) + '</select></label>' +
+      '<div class="fl" style="margin-top:12px"><span>Couleur</span><div class="row wrap">' + cols.map(function (c) {
+        return '<button class="swatch' + (view.fcolor === c ? ' on' : '') + '" style="background:' + c + '" data-a="fcolor" data-v="' + c + '" aria-label="Couleur"></button>';
+      }).join('') + '</div></div>' +
+      '<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-a="mclose">Annuler</button><button class="btn primary" data-a="fsave">' + (f ? 'Enregistrer' : 'Créer le dossier') + '</button></div>');
+    setTimeout(function () { var i = $('fname'); if (i) i.focus(); }, 50);
+  }
+  function folderSave() {
+    var name = String(($('fname') || {}).value || '').replace(/^\s+|\s+$/g, '');
+    if (!name) { toast('Donne un nom au dossier.', true); return; }
+    var parent = ($('fparent') || {}).value || '';
+    var f = view.fedit ? folderById(view.fedit) : null;
+    if (f) {
+      if (parent && (parent === f.id || isInside(parent, f.id))) { toast('Un dossier ne peut pas aller dans lui-même.', true); return; }
+      f.name = name; f.parent = parent; f.color = view.fcolor;
+      toast('✅ Dossier modifié');
+    } else {
+      f = { id: uid(), name: name, parent: parent, color: view.fcolor };
+      S.folders.push(f);
+      toast('📁 Dossier « ' + name + ' » créé');
+    }
+    save(); closeModal(); render();
+  }
+  function folderDelete() {
+    var f = folderById(S.curFolder); if (!f) return;
+    var par = f.parent || '', pn = par ? folderById(par).name : 'Mes jeux', c = subtreeCount(f.id);
+    confirmBox('Le dossier « ' + esc(f.name) + ' » sera supprimé. ' + (c[0] || c[1] ? 'Ses ' + c[0] + ' jeu(x) et ses sous-dossiers ne sont pas effacés : ils remontent dans « ' + esc(pn) + ' ».' : 'Il est vide.'), '' + ui('delete', '🗑') + ' Supprimer le dossier', function () {
+      S.folders.forEach(function (x) { if (x.parent === f.id) x.parent = par; });
+      S.decks.forEach(function (d) { if (d.folderId === f.id) d.folderId = par; });
+      S.folders = S.folders.filter(function (x) { return x.id !== f.id; });
+      S.curFolder = par; save(); render(); toast('Dossier supprimé.');
+    });
+  }
+  function folderExport() {
+    var f = folderById(S.curFolder); if (!f) return;
+    var ids = {}; ids[f.id] = 1;
+    var all = S.folders.filter(function (x) { return x.id === f.id || isInside(x.id, f.id); });
+    all.forEach(function (x) { ids[x.id] = 1; });
+    var decks = S.decks.filter(function (d) { return ids[d.folderId]; });
+    var folders = all.map(function (x) { return { id: x.id, name: x.name, color: x.color, parent: x.id === f.id ? '' : x.parent }; });
+    download('duopop-dossier-' + slug(f.name) + '.json', { app: 'DUO POP!', version: 2, folders: folders, decks: decks });
   }
 
   function buildPreview() {
@@ -1148,28 +1274,28 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     h += '<div class="pgrid2"><div>';
     /* --- jouer --- */
     var b60 = S.scores[scoreKey(p, '60')], bdk = S.scores[scoreKey(p, 'deck')];
-    h += '<div class="panel"><h3>🎮 Jouer</h3>';
+    h += '<div class="panel"><h3>' + ui('play', '🎮') + ' Jouer</h3>';
     if (!can) h += '<div class="warnbox">Il faut au moins <b>7 symboles</b> pour fabriquer un jeu (ici : ' + n + '). ' + (p.official ? '' : 'Ajoute des mots ou des images dans l\'atelier !') + '</div><br>';
     h += '<div class="modes">' +
-      '<div class="mode m-solo"><div class="mt">⚡ Chrono solo</div><p>Ta carte contre la pioche : trouve le symbole commun le plus vite possible.</p>' +
-      '<div class="row wrap"><button class="btn" data-a="solo" data-v="60"' + (can ? '' : ' disabled') + '>⏱ 60 secondes</button><button class="btn" data-a="solo" data-v="deck"' + (can ? '' : ' disabled') + '>🂠 Tout le paquet</button></div>' +
+      '<div class="mode m-solo"><div class="mt">' + ui('solo', '⚡') + ' Chrono solo</div><p>Ta carte contre la pioche : trouve le symbole commun le plus vite possible.</p>' +
+      '<div class="row wrap"><button class="btn" data-a="solo" data-v="60"' + (can ? '' : ' disabled') + '>' + ui('timer', '⏱') + ' 60 secondes</button><button class="btn" data-a="solo" data-v="deck"' + (can ? '' : ' disabled') + '>' + ui('deck', '🂠') + ' Tout le paquet</button></div>' +
       ((b60 || bdk) ? '<div class="best">🏅 Records : ' + (b60 ? b60 + ' symboles en 60 s' : '—') + ' · ' + (bdk ? 'paquet en ' + fmtTime(bdk) : '—') + '</div>' : '') + '</div>' +
-      '<button class="mode m-duel" data-a="duel"' + (can ? '' : ' disabled') + '><div class="mt">⚔️ Duel</div><p>2 joueurs sur le même écran ou la même tablette, côte à côte ou face à face.</p></button>' +
-      '<button class="mode m-class" data-a="classe"' + (can ? '' : ' disabled') + '><div class="mt">🏫 Mode classe (TBI)</div><p>2 à 4 équipes, on dit le mot à voix haute, le prof révèle et donne le point.</p></button>' +
+      '<button class="mode m-duel" data-a="duel"' + (can ? '' : ' disabled') + '><div class="mt">' + ui('duel', '⚔️') + ' Duel</div><p>2 joueurs sur le même écran ou la même tablette, côte à côte ou face à face.</p></button>' +
+      '<button class="mode m-class" data-a="classe"' + (can ? '' : ' disabled') + '><div class="mt">' + ui('class', '🏫') + ' Mode classe (TBI)</div><p>2 à 4 équipes, on dit le mot à voix haute, le prof révèle et donne le point.</p></button>' +
       '</div>';
-    h += '<h3>🖨️ Imprimer</h3><div class="row wrap">' +
-      '<button class="btn" data-a="print" data-v="0"' + (can ? '' : ' disabled') + '>🎴 Les cartes</button>' +
-      '<button class="btn" data-a="print" data-v="1"' + (can ? '' : ' disabled') + '>🎴 Cartes + dos</button>' +
-      '<button class="btn" data-a="printvocab"' + (n ? '' : ' disabled') + '>📄 Fiche vocabulaire</button></div>' +
+    h += '<h3>' + ui('print', '🖨️') + ' Imprimer</h3><div class="row wrap">' +
+      '<button class="btn" data-a="print" data-v="0"' + (can ? '' : ' disabled') + '>' + ui('print', '🎴') + ' Les cartes</button>' +
+      '<button class="btn" data-a="print" data-v="1"' + (can ? '' : ' disabled') + '>' + ui('print', '🎴') + ' Cartes + dos</button>' +
+      '<button class="btn" data-a="printvocab"' + (n ? '' : ' disabled') + '>' + ui('vocab', '📄') + ' Fiche vocabulaire</button></div>' +
       '<p class="tip">6 cartes de 8,6 cm par page A4 — imprime en couleur, puis découpe.' + ((S.settings.display === 'split' || S.settings.display === 'splitr') ? ' Sur papier, les cartes passent de la pioche aux joueurs : elles s\'impriment donc avec image + mot.' : '') + '</p>';
-    h += '<h3 style="margin-top:20px">✏️ Personnaliser</h3><div class="row wrap">' +
-      (p.official ? '<button class="btn primary" data-a="dup">✏️ Copier ce pack pour le modifier</button>' : '<button class="btn primary" data-a="edit">✏️ Modifier mes cartes</button>') + '</div>';
+    h += '<h3 style="margin-top:20px">' + ui('edit', '✏️') + ' Personnaliser</h3><div class="row wrap">' +
+      (p.official ? '<button class="btn primary" data-a="dup">' + ui('edit', '✏️') + ' Copier ce pack pour le modifier</button>' : '<button class="btn primary" data-a="edit">' + ui('edit', '✏️') + ' Modifier mes cartes</button>') + '</div>';
     h += '</div>';
 
     /* --- options --- */
-    var dispOpts = [['split', '🎯 Pioche en images · ma carte en mots'], ['splitr', '🔁 Pioche en mots · ma carte en images'], ['img', '🖼 Images'], ['word', '🔤 Mots'], ['both', '🖼+🔤 Les deux'], ['mix', '🔀 Image ↔ Mot'], ['trad', '🇫🇷 Français ↔ Mot']];
+    var dispOpts = [['split', ui('split', '🎯') + ' Pioche en images · ma carte en mots'], ['splitr', ui('swap', '🔁') + ' Pioche en mots · ma carte en images'], ['img', '' + ui('images', '🖼') + ' Images'], ['word', '🔤 Mots'], ['both', '🖼+🔤 Les deux'], ['mix', '🔀 Image ↔ Mot'], ['trad', '🇫🇷 Français ↔ Mot']];
     var kOpts = ORDERS.map(function (o) { return [o.k, o.k + ' <small>(' + o.n + ' cartes)</small>', n < o.n]; });
-    h += '<div class="panel"><h3>🎨 Personnaliser les cartes</h3>' +
+    h += '<div class="panel"><h3>' + ui('palette', '🎨') + ' Personnaliser les cartes</h3>' +
       seg('Affichage des symboles', 'display', dispOpts) +
       seg('Forme des cartes', 'shape', [['round', '⚪ Rondes'], ['square', '⬜ Carrées (+ de place, découpe facile)']]) +
       seg('Symboles par carte', 'maxK', kOpts) +
@@ -1183,7 +1309,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     h += '</div><div>';
 
     /* --- aperçu --- */
-    h += '<div class="panel"><h3>👀 Aperçu</h3>';
+    h += '<div class="panel"><h3>' + ui('preview', '👀') + ' Aperçu</h3>';
     if (pv) {
       h += '<div class="prev">' + cardHTML(pv.a, 'prev', pv.f[0], p, 'mine') + cardHTML(pv.b, 'prev', pv.f[1], p, 'center') + '</div>' +
         '<div class="previnfo"><span>' + pv.d.cards.length + ' cartes · ' + pv.d.order.k + ' symboles par carte' +
@@ -1195,7 +1321,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     }
     h += '</div>';
     /* --- vocabulaire --- */
-    h += '<div class="panel"><h3>📚 Vocabulaire du pack (' + n + ')</h3><div class="chips">' +
+    h += '<div class="panel"><h3>' + ui('words', '📚') + ' Vocabulaire du pack (' + n + ')</h3><div class="chips">' +
       p.items.map(function (it) {
         return '<button class="chip" data-a="sayw" data-w="' + esc(it.w) + '" data-l="' + p.lang + '">' + smallImg(it.img) + esc(it.w || '—') + (it.tr ? ' <small>' + esc(it.tr) + '</small>' : '') + '</button>';
       }).join('') + '</div></div>';
@@ -1223,10 +1349,10 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     showModal('<h3>❓ Comment jouer à DUO POP!</h3>' +
       '<p><b>Le principe :</b> deux cartes prises au hasard ont <b>toujours un — et un seul — symbole en commun</b>. Il faut le repérer le plus vite possible… et <b>le dire dans la langue étudiée</b>. C\'est la géométrie qui le garantit (plan projectif) : 3, 4, 6 ou 8 symboles par carte donnent 7, 13, 31 ou 57 cartes.</p>' +
       '<div class="help-grid">' +
-      '<div><b>⚡ Chrono solo</b>Ta carte contre la pioche. Erreur = 2 secondes de pénalité. À la fin, tous les mots trouvés sont listés et peuvent être réécoutés.</div>' +
-      '<div><b>⚔️ Duel</b>Chaque joueur touche le symbole commun entre SA carte et la carte du centre. Le gagnant prend la carte. Erreur = gel 1,5 s. Mode « face à face » pour une tablette posée à plat.</div>' +
-      '<div><b>🏫 Mode classe</b>Projeté au TBI : les élèves cherchent et doivent dire le mot. Tu révèles (touche R), tu donnes le point (touches 1 à 4), carte suivante (Espace).</div>' +
-      '<div><b>🖨️ En îlots</b>Imprime les cartes. « La tour » : une pioche au centre, celui qui dit le mot en premier prend la carte. « Le puits » : on distribue tout, il faut se débarrasser de ses cartes sur la pile centrale.</div>' +
+      '<div><b>' + ui('solo', '⚡') + ' Chrono solo</b>Ta carte contre la pioche. Erreur = 2 secondes de pénalité. À la fin, tous les mots trouvés sont listés et peuvent être réécoutés.</div>' +
+      '<div><b>' + ui('duel', '⚔️') + ' Duel</b>Chaque joueur touche le symbole commun entre SA carte et la carte du centre. Le gagnant prend la carte. Erreur = gel 1,5 s. Mode « face à face » pour une tablette posée à plat.</div>' +
+      '<div><b>' + ui('class', '🏫') + ' Mode classe</b>Projeté au TBI : les élèves cherchent et doivent dire le mot. Tu révèles (touche R), tu donnes le point (touches 1 à 4), carte suivante (Espace).</div>' +
+      '<div><b>' + ui('print', '🖨️') + ' En îlots</b>Imprime les cartes. « La tour » : une pioche au centre, celui qui dit le mot en premier prend la carte. « Le puits » : on distribue tout, il faut se débarrasser de ses cartes sur la pile centrale.</div>' +
       '</div>' +
       '<h4>💡 Pistes pédagogiques</h4><ul>' +
       '<li><b>Pioche en images · ma carte en mots</b> (par défaut) : l\'élève voit l\'image au centre et doit retrouver le mot écrit sur sa carte → lecture et accès au sens. La version inversée fait passer du mot à l\'image.</li>' +
@@ -1281,10 +1407,10 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     render();
     $('view').innerHTML = '<div class="game g-solo">' +
       '<div class="hud"><button class="btn sm" data-a="quit">✕ Quitter</button><span class="sp"></span>' +
-      '<div class="pill" id="hTp">⏱ <b id="hT">' + (v === '60' ? '60' : '0:00') + '</b></div>' +
+      '<div class="pill" id="hTp">' + ui('timer', '⏱') + ' <b id="hT">' + (v === '60' ? '60' : '0:00') + '</b></div>' +
       '<div class="pill">⭐ <b id="hS">0</b></div>' +
       '<div class="pill combo" id="hC">série ×0</div>' +
-      (v === 'deck' ? '<div class="pill">🂠 <b id="hL"></b></div>' : '') +
+      (v === 'deck' ? '<div class="pill">' + ui('deck', '🂠') + ' <b id="hL"></b></div>' : '') +
       '<span class="sp"></span></div>' +
       '<div class="arena"><div class="zone"><div class="zl">Ta carte</div><div id="cA"></div></div>' +
       '<div class="zone"><div class="zl">La pioche</div><div id="cB"></div></div></div>' +
@@ -1354,13 +1480,13 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     } else {
       var t = Math.round(soloElapsed());
       if (!best || t < best) { S.scores[key] = t; rec = true; }
-      h = '<div class="res"><div class="lbl">Paquet terminé !</div><div class="big">⏱ ' + fmtTime(t) + '</div><div class="lbl">pour ' + G.score + ' paires (pénalités comprises)</div>';
+      h = '<div class="res"><div class="lbl">Paquet terminé !</div><div class="big">' + ui('timer', '⏱') + ' ' + fmtTime(t) + '</div><div class="lbl">pour ' + G.score + ' paires (pénalités comprises)</div>';
     }
     save();
     if (rec) { h += '<div class="badge">🏅 Nouveau record !</div>'; confetti(); sfx('win'); }
     else h += '<div class="lbl" style="margin-top:6px">Record : ' + (G.v === '60' ? S.scores[key] + ' symboles' : fmtTime(S.scores[key])) + '</div>';
     h += '<div class="stats"><div>🔥 Meilleure série ×' + G.maxCombo + '</div><div>❌ Erreurs : ' + G.errors + '</div></div>';
-    if (G.found.length) h += '<h4>🗣️ Mots trouvés — touche pour réécouter</h4>' + wordChips(G.found, G.pack.lang);
+    if (G.found.length) h += '<h4>' + ui('voice-on', '🗣️') + ' Mots trouvés — touche pour réécouter</h4>' + wordChips(G.found, G.pack.lang);
     h += '<div class="row wrap"><button class="btn primary" data-a="again">↻ Rejouer</button><button class="btn" data-a="backpack">← Retour au pack</button></div></div>';
     showModal(h, 'wide', true);
   }
@@ -1377,7 +1503,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     render();
     $('view').innerHTML = '<div class="game g-duel' + (S.settings.facing ? ' facing' : '') + '" id="gd">' +
       '<div class="hud"><button class="btn sm" data-a="quit">✕ Quitter</button><span class="sp"></span>' +
-      '<div class="pill">🂠 <b id="hL"></b></div><span class="sp"></span>' +
+      '<div class="pill">' + ui('deck', '🂠') + ' <b id="hL"></b></div><span class="sp"></span>' +
       '<button class="btn sm" data-a="facing">⇅ ' + (S.settings.facing ? 'Côte à côte' : 'Face à face') + '</button></div>' +
       '<div class="arena">' +
       '<div class="zone pz0" id="z0"><div class="zl"><span class="dot" style="background:#FF5C8A"></span>Joueur 1 · <b id="s0">0</b></div><div id="c0"></div><div class="frz">Oups ! ⏳</div></div>' +
@@ -1450,7 +1576,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     var names = S.teams || [];
     n = n || view.tn || (names.length >= 2 ? Math.min(4, names.length) : 2);
     view.tn = n;
-    var h = '<h3>🏫 Mode classe</h3><p>Projette au tableau. Les élèves cherchent le symbole commun et doivent <b>dire le mot</b>. Tu révèles, puis tu donnes le point à l\'équipe qui l\'a dit en premier.</p>' +
+    var h = '<h3>' + ui('class', '🏫') + ' Mode classe</h3><p>Projette au tableau. Les élèves cherchent le symbole commun et doivent <b>dire le mot</b>. Tu révèles, puis tu donnes le point à l\'équipe qui l\'a dit en premier.</p>' +
       '<div class="og"><div class="ol">Nombre d\'équipes</div><div class="seg">' + [2, 3, 4].map(function (k) {
         return '<button class="' + (k === n ? 'on' : '') + '" data-a="tcount" data-v="' + k + '">' + k + ' équipes</button>';
       }).join('') + '</div></div><div class="tnames">';
@@ -1480,7 +1606,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     $('view').innerHTML = '<div class="game g-class">' +
       '<div class="hud"><button class="btn sm" data-a="quit">✕ Quitter</button><span class="sp"></span>' +
       '<div class="pill">Manche <b id="hR">1</b>/' + (G.cards.length - 1) + '</div>' +
-      '<div class="pill" id="hTp" style="display:none">⏱ <b id="hT"></b></div><span class="sp"></span>' +
+      '<div class="pill" id="hTp" style="display:none">' + ui('timer', '⏱') + ' <b id="hT"></b></div><span class="sp"></span>' +
       '<button class="btn sm" data-a="reveal">👁 Révéler <kbd>R</kbd></button>' +
       '<button class="btn sm primary" data-a="next">Suivante ⏭ <kbd>Espace</kbd></button></div>' +
       '<div class="arena"><div id="cA"></div><div id="cB"></div></div>' +
@@ -1579,6 +1705,11 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     toast('🖨️ ' + cards.length + ' cartes · ' + Math.ceil(cards.length / per) * (backs ? 2 : 1) + ' pages A4' + (backs ? ' (recto-verso, bord long)' : ''));
     setTimeout(function () { window.print(); }, 400);
   }
+  function creditsHTML(items) {
+    var c = items.filter(function (it) { return it.credit; });
+    if (!c.length) return '';
+    return '<div class="vcred"><b>Crédits des images</b><ol>' + c.map(function (it) { return '<li>' + esc(it.w) + ' : ' + esc(it.credit) + '</li>'; }).join('') + '</ol></div>';
+  }
   function doPrintVocab() {
     var p = view.pack;
     var html = '<div class="vsheet"><div class="vh"><div class="vlogo">DUO<br>POP!</div><div><h1>' + esc(p.title) + '</h1><p>' +
@@ -1586,21 +1717,21 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
       p.items.map(function (it) {
         var img = it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '';
         return '<div class="vc"><div class="vi">' + img + '</div><div class="vw">' + esc(it.w) + '</div>' + (it.tr ? '<div class="vt">' + esc(it.tr) + '</div>' : '<div class="vline"></div>') + '</div>';
-      }).join('') + '</div><div class="vfoot">DUO POP! · by BROT2YOU</div></div>';
+      }).join('') + '</div>' + creditsHTML(p.items) + '<div class="vfoot">DUO POP! · by BROT2YOU</div></div>';
     $('print-area').innerHTML = html;
     setTimeout(function () { window.print(); }, 300);
   }
 
   /* ---------------- atelier (jeux personnalisés) ---------------- */
   function newDeck() {
-    var d = { id: uid(), name: 'Mon jeu de cartes', lang: S.lang, icon: '🎴', color: '#8E6CFF', items: [{ id: uid(), w: '', tr: '', img: '' }], created: Date.now() };
+    var d = { id: uid(), name: 'Mon jeu de cartes', lang: S.lang, icon: '🎴', color: '#8E6CFF', items: [{ id: uid(), w: '', tr: '', img: '' }], created: Date.now(), folderId: S.curFolder || '' };
     S.decks.push(d); save();
     openEditor(d.id, true);
   }
   function duplicatePack() {
     var p = view.pack;
-    var d = { id: uid(), name: p.title + ' (' + LANGS[p.lang].short + ')', lang: p.lang, icon: p.icon, color: p.color, created: Date.now(),
-      items: p.items.map(function (it) { return { id: uid(), w: it.w, tr: it.tr, img: it.img }; }) };
+    var d = { id: uid(), name: p.title + ' (' + LANGS[p.lang].short + ')', lang: p.lang, icon: p.icon, color: p.color, created: Date.now(), folderId: S.curFolder || '',
+      items: p.items.map(function (it) { return { id: uid(), w: it.w, tr: it.tr, img: it.img, credit: it.credit || '' }; }) };
     S.decks.push(d);
     if (save()) toast('✅ Copie créée : modifie, ajoute ou retire des symboles !');
     openEditor(d.id);
@@ -1615,7 +1746,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   }
   function rowHTML(it) {
     return '<div class="edrow" data-iid="' + esc(it.id) + '"><button class="edimg" data-a="pickimg" title="Choisir une illustration">' +
-      (it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '<span class="plus">＋</span>') + '</button>' +
+      (it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '<span class="plus">＋</span>') + (it.credit ? '<span class="ccb" title="' + esc(it.credit) + '">' + ui('credit', 'cc') + '</span>' : '') + '</button>' +
       '<input class="edw" data-f="w" value="' + esc(it.w) + '" placeholder="mot ou expression" maxlength="40">' +
       '<input class="edt" data-f="tr" value="' + esc(it.tr) + '" placeholder="traduction (option)" maxlength="40">' +
       '<button class="ico say" data-a="sayitem" title="Écouter">🔊</button>' +
@@ -1624,22 +1755,23 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   function editorHTML() {
     var d = view.deck;
     var langs = ['en', 'es', 'de', 'it', 'fr', 'xx'];
-    var h = '<div class="packbar"><button class="btn sm" data-a="home">← Accueil</button><div class="ph"><span class="pico" style="--c:' + d.color + '">✏️</span><div><h2>Atelier de cartes</h2><p>Tes mots, tes images : DUO POP! fabrique les cartes tout seul.</p></div></div></div>';
+    var h = '<div class="packbar"><button class="btn sm" data-a="home">← Accueil</button><div class="ph"><span class="pico" style="--c:' + d.color + '">' + ui('edit', '✏️') + '</span><div><h2>Atelier de cartes</h2><p>Tes mots, tes images : DUO POP! fabrique les cartes tout seul.</p></div></div></div>';
     h += '<div class="panel edmeta">' +
       '<label class="fl"><span>Nom du jeu</span><input data-df="name" value="' + esc(d.name) + '" maxlength="60"></label>' +
       '<div class="fl"><span>Langue des mots (pour la voix et les articles)</span><div class="seg">' + langs.map(function (l) {
         return '<button class="' + (d.lang === l ? 'on' : '') + '" style="--c:' + LANGS[l].color + '" data-a="decklang" data-v="' + l + '">' + LANGS[l].name + '</button>';
       }).join('') + '</div></div>' +
+      '<label class="fl"><span>Dossier</span><select id="edfolder" class="fsel">' + folderOptions(d.folderId && folderById(d.folderId) ? d.folderId : '', null) + '</select></label>' +
       '<div class="fl"><span>Icône et couleur</span><div class="row wrap"><button class="edicon" data-a="deckicon" title="Changer l\'icône">' + (isImgData(d.icon) ? '<img src="' + d.icon + '" alt="">' : esc(d.icon || '🎴')) + '</button>' +
       DECKCOLORS.map(function (c) { return '<button class="swatch' + (d.color === c ? ' on' : '') + '" style="background:' + c + '" data-a="deckcolor" data-v="' + c + '" aria-label="Couleur"></button>'; }).join('') + '</div></div></div>';
     h += '<div class="panel"><div id="edstat" class="edstat"></div><div class="row wrap">' +
       '<button class="btn primary" data-a="additem">＋ Un symbole</button>' +
-      '<button class="btn" data-a="bulk">📋 Coller une liste de mots</button>' +
-      '<label class="btn">🖼 Importer des images<input type="file" accept="image/*" multiple id="multiimg" class="vh-input"></label></div>' +
+      '<button class="btn" data-a="bulk">' + ui('list', '📋') + ' Coller une liste de mots</button>' +
+      '<label class="btn">' + ui('images', '🖼') + ' Importer des images<input type="file" accept="image/*" multiple id="multiimg" class="vh-input"></label></div>' +
       '<div class="edhead"><span>Illustration</span><span>Mot (langue du jeu)</span><span>Traduction FR (option)</span><span></span><span></span></div>' +
       '<div id="edlist">' + d.items.map(rowHTML).join('') + '</div>' +
       '<button class="btn addrow" data-a="additem">＋ Ajouter un symbole</button></div>';
-    h += '<div class="panel row wrap"><button class="btn primary" data-a="deckplay">▶ Jouer / imprimer</button><button class="btn" data-a="deckexport">⬇ Exporter pour un·e collègue</button><span style="flex:1"></span><button class="btn danger" data-a="deckdelete">🗑 Supprimer ce jeu</button></div>';
+    h += '<div class="panel row wrap"><button class="btn primary" data-a="deckplay">▶ Jouer / imprimer</button><button class="btn" data-a="deckexport">' + ui('export', '⬇') + ' Exporter pour un·e collègue</button><span style="flex:1"></span><button class="btn danger" data-a="deckdelete">' + ui('delete', '🗑') + ' Supprimer ce jeu</button></div>';
     return h;
   }
   function edCount() {
@@ -1696,16 +1828,125 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
         return '<button data-a="pickemo" data-emo="' + esc(x.e) + '" data-k="' + esc(x.k) + '" title="' + esc(x.t) + '">' + iconHTML(x.e) + '</button>';
       }).join('') + '</div>' +
       '<div class="prow"><input id="pcustom" placeholder="…ou colle n\'importe quel emoji" maxlength="16"><button class="btn sm" data-a="pickcustom">OK</button></div>' +
-      '<div class="prow"><label class="btn sm">📷 Importer une image (photo, dessin…)<input type="file" accept="image/*" id="pfile" class="vh-input"></label>' +
-      (target.kind === 'item' ? '<button class="btn sm" data-a="picknone">🚫 Pas d\'image (mot seul)</button>' : '') + '</div>', 'wide');
+      '<div class="prow"><label class="btn sm">' + ui('images', '📷') + ' Importer une image (photo, dessin…)<input type="file" accept="image/*" id="pfile" class="vh-input"></label>' +
+      (target.kind === 'item' ? '<button class="btn sm" data-a="picknone">🚫 Pas d\'image (mot seul)</button>' : '') + '</div>' +
+      '<div class="freebox"><h4>' + ui('free-search', '🌍') + ' Images libres de droits</h4>' +
+      '<div class="prow"><input id="freeq" placeholder="mot à chercher (en anglais, plus de résultats)" value="' + esc(freeQuery(target)) + '"><button class="btn sm primary" data-a="freesearch">Chercher</button></div>' +
+      '<div class="prow"><div class="seg">' + [['illustration', 'Dessins'], ['photograph', 'Photos'], ['', 'Tout']].map(function (o) {
+        return '<button class="' + (FREE.cat === o[0] ? 'on' : '') + '" data-a="freecat" data-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div><div class="seg">' + [['ov', 'Openverse'], ['wm', 'Wikimedia Commons']].map(function (o) {
+        return '<button class="' + (FREE.src === o[0] ? 'on' : '') + '" data-a="freesrc" data-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div></div>' +
+      '<div id="freeres" class="freeres"><p class="tip">Images sous licence Creative Commons ou du domaine public. Le crédit de l\'auteur est enregistré avec l\'image et imprimé sur la fiche vocabulaire.</p></div></div>', 'wide');
   }
-  function applyPick(img) {
+  /* ---- recherche d'images libres (Openverse, Wikimedia Commons) ---- */
+  var FREE = { cat: 'illustration', src: 'ov', res: [], req: null };
+  function freeQuery(target) {
+    if (target.kind !== 'item') return '';
+    var it = itemById(target.iid); if (!it) return '';
+    return clean(it.w, view.deck.lang) || clean(it.tr, 'fr') || '';
+  }
+  function stripTags(h) { var d = document.createElement('div'); d.innerHTML = String(h || ''); return (d.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+  function getJSON(url, ok, ko) {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', url, true);
+      x.timeout = 15000;
+      x.onload = function () {
+        if (x.status >= 200 && x.status < 300) { try { ok(JSON.parse(x.responseText)); } catch (e) { ko(); } }
+        else ko(x.status);
+      };
+      x.onerror = function () { ko(0); };
+      x.ontimeout = function () { ko(0); };
+      x.send();
+      return x;
+    } catch (e) { ko(0); return null; }
+  }
+  function freeSearch() {
+    var q = String(($('freeq') || {}).value || '').replace(/^\s+|\s+$/g, '');
+    var box = $('freeres'); if (!box) return;
+    if (!q) { toast('Écris un mot à chercher.', true); return; }
+    box.innerHTML = '<p class="tip">⏳ Recherche de « ' + esc(q) + ' »…</p>';
+    if (FREE.req) { try { FREE.req.abort(); } catch (e) {} }
+    var fail = function (st) {
+      if (!$('freeres')) return;
+      $('freeres').innerHTML = '<div class="warnbox">La recherche n\'a pas abouti' + (st === 429 ? ' (trop de recherches d\'affilée : patiente une minute)' : '') +
+        '. Vérifie la connexion internet. Dans l\'aperçu hébergé sur Claude, les sites extérieurs sont bloqués : la recherche fonctionne dans l\'appli publiée sur GitHub Pages.</div>';
+    };
+    var url;
+    if (FREE.src === 'ov') {
+      url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(q) + '&page_size=20&mature=false' + (FREE.cat ? '&category=' + FREE.cat : '');
+      FREE.req = getJSON(url, function (o) {
+        FREE.res = (o.results || []).filter(function (r) { return r.thumbnail; }).map(function (r) {
+          var lic = r.license ? (r.license.toLowerCase() === 'cc0' || r.license.toLowerCase() === 'pdm' ? r.license.toUpperCase() : 'CC ' + r.license.toUpperCase() + (r.license_version ? ' ' + r.license_version : '')) : '';
+          return { thumb: r.thumbnail, title: r.title || '', author: r.creator || '', lic: lic, page: r.foreign_landing_url || '', src: r.source || 'openverse' };
+        });
+        freeRender(q);
+      }, fail);
+    } else {
+      var ft = FREE.cat === 'illustration' ? ' filetype:drawing' : (FREE.cat === 'photograph' ? ' filetype:bitmap' : '');
+      url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=' +
+        encodeURIComponent(q + ft) + '&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=240';
+      FREE.req = getJSON(url, function (o) {
+        var pages = (o.query && o.query.pages) || {}, arr = [], k;
+        for (k in pages) { if (pages.hasOwnProperty(k)) arr.push(pages[k]); }
+        arr.sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
+        FREE.res = arr.filter(function (p) { return p.imageinfo && p.imageinfo[0] && p.imageinfo[0].thumburl; }).map(function (p) {
+          var ii = p.imageinfo[0], m = ii.extmetadata || {};
+          return { thumb: ii.thumburl, title: stripTags((m.ObjectName && m.ObjectName.value) || p.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, '')),
+            author: stripTags(m.Artist && m.Artist.value), lic: stripTags(m.LicenseShortName && m.LicenseShortName.value), page: ii.descriptionurl || '', src: 'Wikimedia Commons' };
+        });
+        freeRender(q);
+      }, fail);
+    }
+  }
+  function freeRender(q) {
+    var box = $('freeres'); if (!box) return;
+    if (!FREE.res.length) { box.innerHTML = '<p class="tip">Aucun résultat pour « ' + esc(q) + ' ». Essaie un autre mot (en anglais), ou « Tout ».</p>'; return; }
+    box.innerHTML = '<div class="freegrid">' + FREE.res.map(function (r, i) {
+      return '<button class="freeit" data-a="freepick" data-i="' + i + '" title="' + esc(r.title + (r.author ? ' — ' + r.author : '') + (r.lic ? ' (' + r.lic + ')' : '')) + '">' +
+        '<img src="' + esc(r.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer"><span>' + esc(r.lic || '?') + '</span></button>';
+    }).join('') + '</div><p class="tip">Touche une image pour l\'utiliser. Survole-la pour voir l\'auteur et la licence.</p>';
+  }
+  function freePick(i) {
+    var r = FREE.res[i]; if (!r) return;
+    toast('⏳ Import de l\'image…');
+    var img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function () {
+      var out = drawToData(img, 180, true);
+      if (!out) { toast('Ce site interdit la copie de cette image : choisis-en une autre.', true); return; }
+      var credit = (r.title ? '« ' + r.title.slice(0, 80) + ' »' : 'Image') + (r.author ? ', ' + r.author.slice(0, 60) : '') + (r.lic ? ', ' + r.lic : '') + ' — ' + r.src + (r.page ? ' (' + r.page + ')' : '');
+      applyPick(out, credit);
+      toast('✅ Image ajoutée (crédit enregistré)');
+    };
+    img.onerror = function () { toast('Image inaccessible : choisis-en une autre.', true); };
+    img.src = r.thumb;
+  }
+  function drawToData(img, max, alpha) {
+    try {
+      var s = Math.min(1, max / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+      var w = Math.max(1, Math.round((img.naturalWidth || img.width) * s)), h = Math.max(1, Math.round((img.naturalHeight || img.height) * s));
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d');
+      if (!alpha) { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
+      x.drawImage(img, 0, 0, w, h);
+      var out = alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.84);
+      if (alpha && out.length > 70000) {
+        x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+        out = c.toDataURL('image/jpeg', 0.84);
+      }
+      return out;
+    } catch (e) { return null; }
+  }
+  function applyPick(img, credit) {
     var t = view.pick; if (!t) return;
     if (t.kind === 'item') {
       var it = itemById(t.iid); if (!it) return;
+      it.credit = credit || '';
       it.img = img || '';
       var row = document.querySelector('.edrow[data-iid="' + t.iid + '"] .edimg');
-      if (row) row.innerHTML = it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '<span class="plus">＋</span>';
+      if (row) row.innerHTML = (it.img ? (isImgData(it.img) ? '<img src="' + it.img + '" alt="">' : esc(it.img)) : '<span class="plus">＋</span>') + (it.credit ? '<span class="ccb" title="' + esc(it.credit) + '">' + ui('credit', 'cc') + '</span>' : '');
     } else if (img) {
       view.deck.icon = img;
       var b = document.querySelector('.edicon');
@@ -1742,7 +1983,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   }
   function isEmojiLike(s) { return !!s && !/[A-Za-z0-9À-ɏͰ-ϿЀ-ӿ؀-ۿ一-鿿]/.test(s); }
   function showBulk() {
-    showModal('<h3>📋 Coller une liste de mots</h3>' +
+    showModal('<h3>' + ui('list', '📋') + ' Coller une liste de mots</h3>' +
       '<p>Un symbole par ligne. Tu peux ajouter une traduction et un emoji, séparés par <b>;</b> (dans n\'importe quel ordre pour l\'emoji).</p>' +
       '<p class="tip">Exemples :<br>dog<br>cat ; le chat<br>bird ; l\'oiseau ; 🐦<br>🍎 ; apple ; la pomme</p>' +
       '<textarea id="bulktxt" placeholder="un mot par ligne…"></textarea>' +
@@ -1793,14 +2034,21 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     var r = new FileReader();
     r.onload = function () {
       try {
-        var o = JSON.parse(r.result), arr = o.decks || (o.items ? [o] : []), n = 0;
+        var o = JSON.parse(r.result), arr = o.decks || (o.items ? [o] : []), n = 0, fmap = {}, nf = 0;
+        (o.folders || []).forEach(function (f) { if (f && f.id && f.name) fmap[f.id] = uid(); });
+        (o.folders || []).forEach(function (f) {
+          if (!f || !fmap[f.id]) return;
+          S.folders.push({ id: fmap[f.id], name: String(f.name).slice(0, 40), color: f.color || '#FFD23F', parent: f.parent && fmap[f.parent] ? fmap[f.parent] : (S.curFolder || '') });
+          nf++;
+        });
         arr.forEach(function (dk) {
           if (!dk || !dk.items || !dk.items.length) return;
           var nd = { id: uid(), name: String(dk.name || 'Jeu importé').slice(0, 60), lang: LANGS[dk.lang] ? dk.lang : 'xx', icon: dk.icon || '🎴', color: dk.color || '#8E6CFF', created: Date.now(),
-            items: dk.items.map(function (it) { return { id: uid(), w: String(it.w || '').slice(0, 40), tr: String(it.tr || '').slice(0, 40), img: (typeof it.img === 'string' && (isImgData(it.img) || it.img.length <= 16)) ? it.img : '' }; }) };
+            items: dk.items.map(function (it) { return { id: uid(), w: String(it.w || '').slice(0, 40), tr: String(it.tr || '').slice(0, 40), img: (typeof it.img === 'string' && (isImgData(it.img) || it.img.length <= 16)) ? it.img : '', credit: String(it.credit || '').slice(0, 400) }; }) };
+          nd.folderId = dk.folderId && fmap[dk.folderId] ? fmap[dk.folderId] : (S.curFolder || '');
           S.decks.push(nd); n++;
         });
-        if (n && save()) { toast('📥 ' + n + ' jeu' + (n > 1 ? 'x' : '') + ' importé' + (n > 1 ? 's' : '') + ' !'); }
+        if (n && save()) { toast('📥 ' + n + ' jeu' + (n > 1 ? 'x' : '') + ' importé' + (n > 1 ? 's' : '') + (nf ? ' (' + nf + ' dossier' + (nf > 1 ? 's' : '') + ')' : '') + ' !'); }
         else if (!n) toast('Ce fichier ne contient pas de jeu DUO POP!.', true);
         render();
       } catch (e) { toast('Fichier illisible : ce n\'est pas un export DUO POP!.', true); }
@@ -1844,9 +2092,16 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     dup: function () { duplicatePack(); },
     edit: function () { if (view.pack && view.pack.deck) openEditor(view.pack.deck.id); },
     newdeck: function () { newDeck(); },
+    openfolder: function (t) { S.curFolder = t.getAttribute('data-id') || ''; save(); var sec = document.querySelector('.crumbs'); var y = sec ? sec.getBoundingClientRect().top + scrollYPos() - 90 : scrollYPos(); render(); window.scrollTo(0, y); },
+    newfolder: function () { folderModal(null); },
+    editfolder: function () { folderModal(folderById(S.curFolder)); },
+    fcolor: function (t) { view.fcolor = t.getAttribute('data-v'); var b = t.parentNode.querySelectorAll('.swatch'); for (var i = 0; i < b.length; i++) b[i].className = 'swatch' + (b[i] === t ? ' on' : ''); },
+    fsave: function () { folderSave(); },
+    delfolder: function () { folderDelete(); },
+    exportfolder: function () { folderExport(); },
     exportall: function () {
-      if (!S.decks.length) { toast('Aucun jeu personnalisé à exporter.', true); return; }
-      download('duopop-mes-jeux.json', { app: 'DUO POP!', version: 1, decks: S.decks });
+      if (!S.decks.length && !S.folders.length) { toast('Aucun jeu personnalisé à exporter.', true); return; }
+      download('duopop-mes-jeux.json', { app: 'DUO POP!', version: 2, folders: S.folders, decks: S.decks });
     },
     sayw: function (t) { speak(t.getAttribute('data-w'), t.getAttribute('data-l')); },
     quit: function () { var id = view.pack.id; stopGame(); openPack(id); },
@@ -1887,6 +2142,10 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     deckicon: function () { openPicker({ kind: 'icon' }); },
     pickemo: function (t) { applyPick(t.getAttribute('data-emo')); },
     picknone: function () { applyPick(''); },
+    freesearch: function () { freeSearch(); },
+    freecat: function (t) { FREE.cat = t.getAttribute('data-v'); var b = t.parentNode.querySelectorAll('button'); for (var i = 0; i < b.length; i++) b[i].className = b[i] === t ? 'on' : ''; if ($('freeres') && FREE.res.length) freeSearch(); },
+    freesrc: function (t) { FREE.src = t.getAttribute('data-v'); var b = t.parentNode.querySelectorAll('button'); for (var i = 0; i < b.length; i++) b[i].className = b[i] === t ? 'on' : ''; if ($('freeres') && FREE.res.length) freeSearch(); },
+    freepick: function (t) { freePick(Number(t.getAttribute('data-i'))); },
     pickcustom: function () {
       var v = String(($('pcustom') || {}).value || '').replace(/^\s+|\s+$/g, '');
       if (!v) { toast('Colle un emoji dans le champ.', true); return; }
@@ -1903,7 +2162,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     },
     deckdelete: function () {
       var d = view.deck;
-      confirmBox('Le jeu « ' + esc(d.name) + ' » sera supprimé de cet appareil. Pense à l\'exporter avant si tu veux le garder.', '🗑 Supprimer', function () {
+      confirmBox('Le jeu « ' + esc(d.name) + ' » sera supprimé de cet appareil. Pense à l\'exporter avant si tu veux le garder.', '' + ui('delete', '🗑') + ' Supprimer', function () {
         S.decks = S.decks.filter(function (x) { return x.id !== d.id; });
         save(); view = { name: 'home' }; render(); toast('Jeu supprimé.');
       });
@@ -1979,6 +2238,8 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
       });
     } else if (t.id === 'multiimg' && t.files && t.files.length) {
       importImages(t.files);
+    } else if (t.id === 'edfolder' && view.deck) {
+      view.deck.folderId = t.value; save(); toast('📁 Jeu rangé dans « ' + (t.value ? folderById(t.value).name : 'Mes jeux') + ' »');
     } else if (t.id === 'importfile' && t.files && t.files[0]) {
       importDecks(t.files[0]);
     }
@@ -1991,6 +2252,7 @@ button.mode:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
     }
     if (tag === 'INPUT' || tag === 'TEXTAREA') {
       if (e.target.id === 'pcustom' && (e.key === 'Enter' || e.keyCode === 13)) ACT.pickcustom();
+      if (e.target.id === 'freeq' && (e.key === 'Enter' || e.keyCode === 13)) freeSearch();
       return;
     }
     if (!G || G.type !== 'class' || G.ended || $('modal-root').innerHTML) return;
